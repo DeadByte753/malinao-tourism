@@ -40,7 +40,21 @@ const siteData = {
       name: "Event 3 - replace with real name",
       venue: "Venue 3 - replace with real venue"
     }
-  ]
+  ],
+  practicalInfo: {
+    contactNumbers: [
+      {
+        label: "Label 1 - replace with real office name",
+        number: "Contact number 1 - replace with real number"
+      },
+      {
+        label: "Label 2 - replace with real office name",
+        number: "Contact number 2 - replace with real number"
+      }
+    ],
+    hallAddress: "Municipal hall address - replace with real address",
+    officeHours: "Office hours - replace with real hours"
+  }
 };
 
 function createElement(tag, className, text) {
@@ -97,5 +111,35 @@ function renderEvents() {
   });
 }
 
+function renderPracticalInfo() {
+  const container = document.getElementById("practical-info-content");
+  if (!container) return;
+
+  const info = siteData.practicalInfo;
+
+  const contactHeading = createElement("h3", "card-title", "Contact Numbers");
+  const contactList = createElement("ul", "info-list");
+  info.contactNumbers.forEach((item) => {
+    const li = createElement("li");
+    li.appendChild(createElement("strong", "", item.label + ": "));
+    li.appendChild(document.createTextNode(item.number));
+    contactList.appendChild(li);
+  });
+
+  const addressHeading = createElement("h3", "card-title", "Municipal Hall Address");
+  const address = createElement("p", "card-text", info.hallAddress);
+
+  const hoursHeading = createElement("h3", "card-title", "Office Hours");
+  const hours = createElement("p", "card-text", info.officeHours);
+
+  container.appendChild(contactHeading);
+  container.appendChild(contactList);
+  container.appendChild(addressHeading);
+  container.appendChild(address);
+  container.appendChild(hoursHeading);
+  container.appendChild(hours);
+}
+
 renderAttractions();
 renderEvents();
+renderPracticalInfo();
