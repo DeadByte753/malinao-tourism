@@ -2,54 +2,141 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Tourist spots, events and practical information for the Municipality of Malinao, Aklan.">
+  <meta name="theme-color" content="#1f6b4e">
   <title>Municipality of Malinao, Aklan</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <div class="brand">Municipality of Malinao, Aklan</div>
+    <a class="brand" href="#home">
+      <span class="brand-mark">
+        <!-- Official logo: save it as icons/malinao-logo.png and it appears here automatically. -->
+        <img class="brand-logo" src="icons/malinao-logo.png" alt="Municipality of Malinao seal" width="44" height="44">
+        <span class="brand-monogram" aria-hidden="true">M</span>
+      </span>
+      <span class="brand-name">Municipality of Malinao, Aklan</span>
+    </a>
+
     <nav class="site-nav" aria-label="Main navigation">
       <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#attractions">Attractions</a></li>
-        <li><a href="#events">Events</a></li>
-        <li><a href="#practical-info">Practical Info</a></li>
+        <li>
+          <a href="#home" data-tone="spots">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#attractions" data-tone="spots">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>
+            <span>Spots</span>
+          </a>
+        </li>
+        <li>
+          <a href="#events" data-tone="events">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+            <span>Events</span>
+          </a>
+        </li>
+        <li>
+          <a href="#practical-info" data-tone="info">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></svg>
+            <span>Info</span>
+          </a>
+        </li>
       </ul>
     </nav>
   </header>
 
-  <main>
-    <section id="home" class="hero">
-      <div class="hero-content">
-        <h1>Welcome to Malinao, Aklan</h1>
-        <p>Discover the warmth and beauty of our town.</p>
+  <main id="main">
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="hero-sky" aria-hidden="true">
+        <span class="hero-sun"></span>
       </div>
+
+      <div class="hero-inner">
+        <h1 id="hero-title" class="hero-title">Welcome to Malinao</h1>
+        <p class="hero-lede">Discover the warmth and beauty of our town.</p>
+
+        <ul class="quick-links">
+          <li>
+            <a class="quick-link tone-spots" href="#attractions">
+              <span class="quick-link-name">Tourist spots</span>
+              <span class="quick-link-meta" data-count="attractions"></span>
+            </a>
+          </li>
+          <li>
+            <a class="quick-link tone-events" href="#events">
+              <span class="quick-link-name">Events and festivals</span>
+              <span class="quick-link-meta" data-count="events"></span>
+            </a>
+          </li>
+          <li>
+            <a class="quick-link tone-info" href="#practical-info">
+              <span class="quick-link-name">Practical information</span>
+              <span class="quick-link-meta">Address, hours and contacts</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <svg class="hero-land" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="ridge ridge-back" d="M0 205C170 150 320 118 480 158C640 198 760 108 920 118C1080 128 1230 186 1440 146V320H0Z"/>
+        <path class="ridge ridge-mid" d="M0 248C200 200 360 228 540 214C720 200 860 168 1040 204C1200 234 1320 214 1440 224V320H0Z"/>
+        <path class="ridge ridge-front" d="M0 292C240 270 480 302 720 286C960 270 1200 302 1440 280V320H0Z"/>
+      </svg>
     </section>
 
-    <section id="attractions" class="content-section">
-      <h2>Tourist Attractions</h2>
-      <div id="attractions-list" class="card-grid"></div>
+    <section id="attractions" class="section tone-spots" aria-labelledby="attractions-title">
+      <div class="section-head">
+        <h2 id="attractions-title" class="section-title">Tourist spots</h2>
+        <div class="search">
+          <label class="visually-hidden" for="spot-search">Search tourist spots</label>
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="spot-search" class="search-input" type="search" placeholder="Search spots" autocomplete="off">
+        </div>
+      </div>
+      <p id="attractions-status" class="list-status" role="status" aria-live="polite"></p>
+      <div id="attractions-list" class="spot-list"></div>
     </section>
 
-    <section id="events" class="content-section">
-      <h2>Events and Festivals</h2>
-      <div id="events-list" class="card-grid"></div>
+    <section id="events" class="section tone-events" aria-labelledby="events-title">
+      <div class="section-head">
+        <h2 id="events-title" class="section-title">Events and festivals</h2>
+      </div>
+      <ol id="events-list" class="event-list"></ol>
     </section>
 
-    <section id="practical-info" class="content-section">
-      <h2>Practical Information</h2>
-      <div id="practical-info-content"></div>
+    <section id="practical-info" class="section tone-info" aria-labelledby="practical-info-title">
+      <div class="section-head">
+        <h2 id="practical-info-title" class="section-title">Practical information</h2>
+      </div>
+      <div id="practical-info-content" class="info-grid"></div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>
-      Official website:
-      <a href="https://malinao-aklan.gov.ph" target="_blank" rel="noopener noreferrer">malinao-aklan.gov.ph</a>
-    </p>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark-small">
+          <img class="brand-logo" src="icons/malinao-logo.png" alt="" width="32" height="32">
+          <span class="brand-monogram" aria-hidden="true">M</span>
+        </span>
+        <span>Municipality of Malinao, Aklan</span>
+      </div>
+      <p class="footer-links">
+        Official website:
+        <a href="https://malinao-aklan.gov.ph" target="_blank" rel="noopener noreferrer">malinao-aklan.gov.ph</a>
+      </p>
+      <p id="last-updated" class="footer-updated"></p>
+    </div>
   </footer>
 </body>
 </html>
