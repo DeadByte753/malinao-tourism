@@ -143,3 +143,12 @@ function renderPracticalInfo() {
 renderAttractions();
 renderEvents();
 renderPracticalInfo();
+
+// Register the service worker for offline use (requires HTTPS or localhost).
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch((error) => {
+      console.error("Service worker registration failed:", error);
+    });
+  });
+}
