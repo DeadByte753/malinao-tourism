@@ -1,0 +1,740 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1960" height="3590" viewBox="0 0 1960 3590" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4A5358"/></marker></defs>
+<rect x="0" y="0" width="1960" height="3590" rx="0" fill="#F6F4EF"/>
+<text x="60" y="70" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800" fill="#1F2A2E" text-anchor="start">Malinao, Aklan — Tourism &amp; Research App</text>
+<text x="60" y="104" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#6B7478" text-anchor="start">User flow v0.1  ·  Low-fidelity wireframes  ·  All names, dates and sources are PLACEHOLDERS until the Municipality supplies verified data</text>
+<rect x="60" y="126" width="26" height="18" rx="6" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="94" y="140" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B7478" text-anchor="start">Tap target that leads to the next screen</text>
+<path d="M390 135 L440 135" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<text x="450" y="140" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B7478" text-anchor="start">Primary path</text>
+<rect x="560" y="126" width="26" height="18" rx="6" fill="#fff" stroke="#4A5358" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="594" y="140" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B7478" text-anchor="start">Leaves the app (system / external)</text>
+<rect x="840" y="127" width="40" height="18" rx="9" fill="#FFF4E8" stroke="#F08A24" stroke-width="1.2"/>
+<text x="860" y="140" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#B65E0E" text-anchor="middle">→ A3</text>
+<text x="888" y="140" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B7478" text-anchor="start">Jumps to another screen</text>
+<rect x="690" y="220" width="1230" height="500" rx="18" fill="#FFFFFF" stroke="#E4E0D6" stroke-width="1"/>
+<rect x="690" y="220" width="8" height="500" rx="4" fill="#1E6B52"/>
+<text x="714" y="252" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#1E6B52" text-anchor="start">A  ·  Tourist spots</text>
+<rect x="690" y="740" width="1230" height="500" rx="18" fill="#FFFFFF" stroke="#E4E0D6" stroke-width="1"/>
+<rect x="690" y="740" width="8" height="500" rx="4" fill="#B5562B"/>
+<text x="714" y="772" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#B5562B" text-anchor="start">B  ·  Events &amp; festivals</text>
+<rect x="690" y="1260" width="1230" height="500" rx="18" fill="#FFFFFF" stroke="#E4E0D6" stroke-width="1"/>
+<rect x="690" y="1260" width="8" height="500" rx="4" fill="#3B5B8C"/>
+<text x="714" y="1292" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#3B5B8C" text-anchor="start">C  ·  Practical info</text>
+<rect x="690" y="1780" width="1230" height="1540" rx="18" fill="#FFFFFF" stroke="#E4E0D6" stroke-width="1"/>
+<rect x="690" y="1780" width="8" height="1540" rx="4" fill="#6A4C93"/>
+<text x="714" y="1812" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#6A4C93" text-anchor="start">D  ·  Research Mode</text>
+<text x="1016" y="1812" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6A4C93" text-anchor="start">Timeline</text>
+<text x="1016" y="2332" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6A4C93" text-anchor="start">Search</text>
+<line x1="1016" y1="2290" x2="1880" y2="2290" stroke="#ECE8F3" stroke-width="2"/>
+<text x="1016" y="2852" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6A4C93" text-anchor="start">Historical sites</text>
+<line x1="1016" y1="2810" x2="1880" y2="2810" stroke="#ECE8F3" stroke-width="2"/>
+<g id="0.1 Splash">
+<text x="60" y="1406.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E6B52" text-anchor="start">0.1 Splash</text>
+<rect x="60" y="1420.0" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<text x="76" y="1440.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">9:41</text>
+<rect x="220" y="1432.0" width="22" height="9" rx="2" fill="none" stroke="#1F2A2E" stroke-width="1"/>
+<rect x="72" y="1530.0" width="176" height="90" rx="8" fill="#E9E2D0"/>
+<text x="160.0" y="1579.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="middle" font-style="italic">[Municipal seal / logo]</text>
+<text x="160.0" y="1640.0" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2A2E" text-anchor="middle">Malinao</text>
+<text x="160.0" y="1656.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="middle">Tourism &amp; Research</text>
+<text x="160.0" y="1740.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="middle">Loading…</text>
+</g>
+<g id="0.2 Home">
+<text x="360" y="1406.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E6B52" text-anchor="start">0.2 Home</text>
+<rect x="360" y="1420.0" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<text x="376" y="1440.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">9:41</text>
+<rect x="520" y="1432.0" width="22" height="9" rx="2" fill="none" stroke="#1F2A2E" stroke-width="1"/>
+<rect x="362" y="1450.0" width="196" height="34" rx="0" fill="#1E6B52"/>
+<text x="460.0" y="1472.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Malinao</text>
+<rect x="372" y="1494.0" width="176" height="26" rx="13" fill="#F1F1EE" stroke="#D5D2CA" stroke-width="1"/>
+<circle cx="386" cy="1506.0" r="4" fill="none" stroke="#6B7478" stroke-width="1.5"/><line x1="389" y1="1509.0" x2="392" y2="1512.0" stroke="#6B7478" stroke-width="1.5"/>
+<text x="398" y="1511.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="start">Search spots, events, history</text>
+<rect x="369" y="1491.0" width="182" height="32" rx="15" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="566" y="1498.0" width="37.2" height="18" rx="9" fill="#FFF4E8" stroke="#F08A24" stroke-width="1.2"/>
+<text x="584.6" y="1511.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#B65E0E" text-anchor="middle">→ D4</text>
+<rect x="372" y="1528.0" width="176" height="60" rx="8" fill="#E9E2D0"/>
+<text x="460.0" y="1562.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="middle" font-style="italic">[Featured: upcoming event banner]</text>
+<rect x="372.0" y="1596.0" width="84.0" height="58" rx="10" fill="#E9E2D0"/>
+<text x="414.0" y="1630.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#1F2A2E" text-anchor="middle">Tourist spots</text>
+<rect x="369.0" y="1593.0" width="90.0" height="64" rx="12" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="464.0" y="1596.0" width="84.0" height="58" rx="10" fill="#E9E2D0"/>
+<text x="506.0" y="1630.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#1F2A2E" text-anchor="middle">Events</text>
+<rect x="461.0" y="1593.0" width="90.0" height="64" rx="12" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="372.0" y="1662.0" width="84.0" height="58" rx="10" fill="#E9E2D0"/>
+<text x="414.0" y="1696.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#1F2A2E" text-anchor="middle">Practical info</text>
+<rect x="369.0" y="1659.0" width="90.0" height="64" rx="12" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="464.0" y="1662.0" width="84.0" height="58" rx="10" fill="#E9E2D0"/>
+<text x="506.0" y="1696.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#1F2A2E" text-anchor="middle">Research Mode</text>
+<rect x="461.0" y="1659.0" width="90.0" height="64" rx="12" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="364" y1="1776.0" x2="556" y2="1776.0" stroke="#D5D2CA"/>
+<circle cx="383.2" cy="1791.0" r="5" fill="#1E6B52"/>
+<text x="383.2" y="1809.0" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="700" fill="#1E6B52" text-anchor="middle">Home</text>
+<circle cx="421.59999999999997" cy="1791.0" r="5" fill="#D5D2CA"/>
+<text x="421.59999999999997" y="1809.0" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Spots</text>
+<circle cx="460.0" cy="1791.0" r="5" fill="#D5D2CA"/>
+<text x="460.0" y="1809.0" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Events</text>
+<circle cx="498.4" cy="1791.0" r="5" fill="#D5D2CA"/>
+<text x="498.4" y="1809.0" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Research</text>
+<circle cx="536.8000000000001" cy="1791.0" r="5" fill="#D5D2CA"/>
+<text x="536.8000000000001" y="1809.0" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Info</text>
+</g>
+<path d="M260 1620.0 L360 1620.0" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="276.0" y="1600.0" width="68.0" height="17" rx="8" fill="#F6F4EF"/>
+<text x="310.0" y="1612.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#4A5358" text-anchor="middle">auto, ~2 s</text>
+<text x="360" y="1850.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#6B7478" text-anchor="start">Each tile opens its section (A, B, C, D).</text>
+<text x="360" y="1866.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#6B7478" text-anchor="start">The bottom tab bar gives one-tap access</text>
+<text x="360" y="1882.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#6B7478" text-anchor="start">to every section from any screen.</text>
+<line x1="560" y1="1660.0" x2="620" y2="1660.0" stroke="#4A5358" stroke-width="2"/>
+<line x1="620" y1="420" x2="620" y2="2500" stroke="#4A5358" stroke-width="2"/>
+<path d="M620 420 L720 420" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M620 940 L720 940" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M620 1460 L720 1460" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M620 2500 L720 2500" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<g id="A1 Spots list">
+<text x="720" y="286" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E6B52" text-anchor="start">A1 Spots list</text>
+<rect x="720" y="300" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<text x="736" y="320" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">9:41</text>
+<rect x="880" y="312" width="22" height="9" rx="2" fill="none" stroke="#1F2A2E" stroke-width="1"/>
+<rect x="722" y="330" width="196" height="34" rx="0" fill="#1E6B52"/>
+<text x="732" y="352" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start">‹</text>
+<text x="820.0" y="352" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Tourist spots</text>
+<rect x="732" y="374" width="176" height="26" rx="13" fill="#F1F1EE" stroke="#D5D2CA" stroke-width="1"/>
+<circle cx="746" cy="386" r="4" fill="none" stroke="#6B7478" stroke-width="1.5"/><line x1="749" y1="389" x2="752" y2="392" stroke="#6B7478" stroke-width="1.5"/>
+<text x="758" y="391" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="start">Search spots</text>
+<rect x="732" y="408" width="24.200000000000003" height="18" rx="9" fill="#1E6B52"/>
+<text x="744.1" y="420" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#fff" text-anchor="middle">All</text>
+<rect x="761.2" y="408" width="35.0" height="18" rx="9" fill="#E9E2D0"/>
+<text x="778.7" y="420" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#1F2A2E" text-anchor="middle">Beach</text>
+<rect x="801.2" y="408" width="35.0" height="18" rx="9" fill="#E9E2D0"/>
+<text x="818.7" y="420" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#1F2A2E" text-anchor="middle">Falls</text>
+<rect x="841.2" y="408" width="51.2" height="18" rx="9" fill="#E9E2D0"/>
+<text x="866.8000000000001" y="420" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#1F2A2E" text-anchor="middle">Heritage</text>
+<rect x="732" y="434" width="176" height="44" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<rect x="738" y="440" width="32" height="32" rx="6" fill="#E9E2D0"/>
+<text x="778" y="453" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">[Spot name 1]</text>
+<text x="778" y="467" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#6B7478" text-anchor="start">[Barangay] · [x] km</text>
+<rect x="729" y="431" width="182" height="50" rx="10" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="732" y="484" width="176" height="44" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<rect x="738" y="490" width="32" height="32" rx="6" fill="#E9E2D0"/>
+<text x="778" y="503" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">[Spot name 2]</text>
+<text x="778" y="517" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#6B7478" text-anchor="start">[Barangay] · [x] km</text>
+<rect x="732" y="534" width="176" height="44" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<rect x="738" y="540" width="32" height="32" rx="6" fill="#E9E2D0"/>
+<text x="778" y="553" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">[Spot name 3]</text>
+<text x="778" y="567" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#6B7478" text-anchor="start">[Barangay] · [x] km</text>
+<rect x="732" y="584" width="176" height="44" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<rect x="738" y="590" width="32" height="32" rx="6" fill="#E9E2D0"/>
+<text x="778" y="603" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">[Spot name 4]</text>
+<text x="778" y="617" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#6B7478" text-anchor="start">[Barangay] · [x] km</text>
+<line x1="724" y1="656" x2="916" y2="656" stroke="#D5D2CA"/>
+<circle cx="743.2" cy="671" r="5" fill="#D5D2CA"/>
+<text x="743.2" y="689" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Home</text>
+<circle cx="781.6" cy="671" r="5" fill="#1E6B52"/>
+<text x="781.6" y="689" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="700" fill="#1E6B52" text-anchor="middle">Spots</text>
+<circle cx="820.0" cy="671" r="5" fill="#D5D2CA"/>
+<text x="820.0" y="689" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Events</text>
+<circle cx="858.4000000000001" cy="671" r="5" fill="#D5D2CA"/>
+<text x="858.4000000000001" y="689" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Research</text>
+<circle cx="896.8000000000001" cy="671" r="5" fill="#D5D2CA"/>
+<text x="896.8000000000001" y="689" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Info</text>
+</g>
+<g id="A2 Spot detail">
+<text x="1020" y="286" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E6B52" text-anchor="start">A2 Spot detail</text>
+<rect x="1020" y="300" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<text x="1036" y="320" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">9:41</text>
+<rect x="1180" y="312" width="22" height="9" rx="2" fill="none" stroke="#1F2A2E" stroke-width="1"/>
+<rect x="1022" y="330" width="196" height="34" rx="0" fill="#1E6B52"/>
+<text x="1032" y="352" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start">‹</text>
+<text x="1120.0" y="352" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">[Spot name]</text>
+<rect x="1032" y="374" width="176" height="90" rx="8" fill="#E9E2D0"/>
+<text x="1120.0" y="423.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="middle" font-style="italic">[Photo gallery]</text>
+<text x="1032" y="484" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A2E" text-anchor="start">[Spot name]</text>
+<text x="1032" y="500" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="start">[Barangay] · [Category]</text>
+<rect x="1032" y="504" width="176" height="5" rx="2" fill="#D5D2CA"/>
+<rect x="1032" y="514" width="176" height="5" rx="2" fill="#D5D2CA"/>
+<rect x="1032" y="524" width="176" height="5" rx="2" fill="#D5D2CA"/>
+<rect x="1032" y="534" width="105.6" height="5" rx="2" fill="#D5D2CA"/>
+<text x="1032" y="558" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#6B7478" text-anchor="start">OPEN</text>
+<text x="1032" y="572" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#1F2A2E" text-anchor="start">[Hours] · [Entrance fee]</text>
+<rect x="1032" y="582" width="176" height="30" rx="15" fill="#1E6B52"/>
+<text x="1120.0" y="601" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">Get directions</text>
+<rect x="1029" y="579" width="182" height="36" rx="17" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="1032" y="620" width="176" height="30" rx="15" fill="#fff" stroke="#1E6B52" stroke-width="1.5"/>
+<text x="1120.0" y="639" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#1E6B52" text-anchor="middle">Save to favorites</text>
+</g>
+<g id="A3 Directions">
+<text x="1320" y="286" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E6B52" text-anchor="start">A3 Directions</text>
+<rect x="1320" y="300" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<text x="1336" y="320" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">9:41</text>
+<rect x="1480" y="312" width="22" height="9" rx="2" fill="none" stroke="#1F2A2E" stroke-width="1"/>
+<rect x="1322" y="330" width="196" height="34" rx="0" fill="#1E6B52"/>
+<text x="1332" y="352" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start">‹</text>
+<text x="1420.0" y="352" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Directions</text>
+<rect x="1332" y="374" width="176" height="170" rx="8" fill="#DDE8DF"/>
+<path d="M1352 524 C 1392 404, 1452 514, 1478 404" stroke="#1E6B52" stroke-width="3" fill="none" stroke-dasharray="6 4"/>
+<circle cx="1352" cy="524" r="5" fill="#3B5B8C"/>
+<circle cx="1478" cy="404" r="7" fill="#F08A24"/>
+<text x="1332" y="562" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#6B7478" text-anchor="start">FROM</text>
+<text x="1332" y="576" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#1F2A2E" text-anchor="start">My location (GPS)</text>
+<text x="1332" y="596" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#6B7478" text-anchor="start">TO</text>
+<text x="1332" y="610" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#1F2A2E" text-anchor="start">[Destination]</text>
+<text x="1332" y="630" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="start">[x] km · approx. [y] min by tricycle</text>
+<rect x="1332" y="634" width="176" height="30" rx="15" fill="#1E6B52"/>
+<text x="1420.0" y="653" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">Open in Maps app</text>
+<rect x="1329" y="631" width="182" height="36" rx="17" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+</g>
+<path d="M920 456 L1020 456" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="936.0" y="436" width="68.0" height="17" rx="8" fill="#F6F4EF"/>
+<text x="970.0" y="448" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#4A5358" text-anchor="middle">Tap a spot</text>
+<path d="M1220 597 L1320 597" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1224.8" y="577" width="90.39999999999999" height="17" rx="8" fill="#F6F4EF"/>
+<text x="1270.0" y="589" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#4A5358" text-anchor="middle">Get directions</text>
+<path d="M1520 649 L1620 649" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1530.4" y="629" width="79.19999999999999" height="17" rx="8" fill="#F6F4EF"/>
+<text x="1570.0" y="641" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#4A5358" text-anchor="middle">Open in Maps</text>
+<rect x="1620" y="614" width="200" height="70" rx="12" fill="#fff" stroke="#1E6B52" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1720.0" y="644" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A2E" text-anchor="middle">Google / Apple Maps</text>
+<text x="1720.0" y="662" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="middle">turn-by-turn navigation</text>
+<text x="1320" y="728" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#6B7478" text-anchor="start">Shared by spots, events, Municipal Hall and historical sites.</text>
+<g id="B1 Events calendar">
+<text x="720" y="806" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#B5562B" text-anchor="start">B1 Events calendar</text>
+<rect x="720" y="820" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<text x="736" y="840" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">9:41</text>
+<rect x="880" y="832" width="22" height="9" rx="2" fill="none" stroke="#1F2A2E" stroke-width="1"/>
+<rect x="722" y="850" width="196" height="34" rx="0" fill="#B5562B"/>
+<text x="732" y="872" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start">‹</text>
+<text x="820.0" y="872" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Events</text>
+<rect x="732" y="894" width="35.0" height="18" rx="9" fill="#B5562B"/>
+<text x="749.5" y="906" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#fff" text-anchor="middle">Month</text>
+<rect x="772.0" y="894" width="29.6" height="18" rx="9" fill="#E9E2D0"/>
+<text x="786.8" y="906" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#1F2A2E" text-anchor="middle">List</text>
+<text x="732" y="930" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#1F2A2E" text-anchor="start">[Month] [Year]</text>
+<text x="744.5714285714286" y="946" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#6B7478" text-anchor="middle">S</text>
+<text x="769.7142857142857" y="946" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#6B7478" text-anchor="middle">M</text>
+<text x="794.8571428571429" y="946" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#6B7478" text-anchor="middle">T</text>
+<text x="820.0" y="946" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#6B7478" text-anchor="middle">W</text>
+<text x="845.1428571428571" y="946" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#6B7478" text-anchor="middle">T</text>
+<text x="870.2857142857142" y="946" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#6B7478" text-anchor="middle">F</text>
+<text x="895.4285714285714" y="946" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#6B7478" text-anchor="middle">S</text>
+<text x="744.5714285714286" y="961" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">1</text>
+<text x="769.7142857142857" y="961" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">2</text>
+<text x="794.8571428571429" y="961" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">3</text>
+<text x="820.0" y="961" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">4</text>
+<circle cx="845.1428571428571" cy="958" r="8" fill="#B5562B"/>
+<text x="845.1428571428571" y="961" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#fff" text-anchor="middle">5</text>
+<text x="870.2857142857142" y="961" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">6</text>
+<text x="895.4285714285714" y="961" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">7</text>
+<text x="744.5714285714286" y="980" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">8</text>
+<text x="769.7142857142857" y="980" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">9</text>
+<text x="794.8571428571429" y="980" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">10</text>
+<text x="820.0" y="980" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">11</text>
+<circle cx="845.1428571428571" cy="977" r="8" fill="#B5562B"/>
+<text x="845.1428571428571" y="980" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#fff" text-anchor="middle">12</text>
+<circle cx="870.2857142857142" cy="977" r="8" fill="#B5562B"/>
+<text x="870.2857142857142" y="980" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#fff" text-anchor="middle">13</text>
+<text x="895.4285714285714" y="980" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">14</text>
+<text x="744.5714285714286" y="999" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">15</text>
+<text x="769.7142857142857" y="999" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">16</text>
+<text x="794.8571428571429" y="999" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">17</text>
+<text x="820.0" y="999" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">18</text>
+<text x="845.1428571428571" y="999" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">19</text>
+<text x="870.2857142857142" y="999" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">20</text>
+<text x="895.4285714285714" y="999" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">21</text>
+<text x="744.5714285714286" y="1018" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">22</text>
+<text x="769.7142857142857" y="1018" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">23</text>
+<circle cx="794.8571428571429" cy="1015" r="8" fill="#B5562B"/>
+<text x="794.8571428571429" y="1018" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#fff" text-anchor="middle">24</text>
+<text x="820.0" y="1018" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">25</text>
+<text x="845.1428571428571" y="1018" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">26</text>
+<text x="870.2857142857142" y="1018" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">27</text>
+<text x="895.4285714285714" y="1018" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">28</text>
+<text x="744.5714285714286" y="1037" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">29</text>
+<text x="769.7142857142857" y="1037" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="middle">30</text>
+<rect x="732" y="1051" width="176" height="44" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<rect x="738" y="1057" width="32" height="32" rx="6" fill="#E9E2D0"/>
+<text x="778" y="1070" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">[Festival name]</text>
+<text x="778" y="1084" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#6B7478" text-anchor="start">[Date] · [Venue]</text>
+<rect x="729" y="1048" width="182" height="50" rx="10" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="724" y1="1176" x2="916" y2="1176" stroke="#D5D2CA"/>
+<circle cx="743.2" cy="1191" r="5" fill="#D5D2CA"/>
+<text x="743.2" y="1209" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Home</text>
+<circle cx="781.6" cy="1191" r="5" fill="#D5D2CA"/>
+<text x="781.6" y="1209" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Spots</text>
+<circle cx="820.0" cy="1191" r="5" fill="#B5562B"/>
+<text x="820.0" y="1209" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="700" fill="#B5562B" text-anchor="middle">Events</text>
+<circle cx="858.4000000000001" cy="1191" r="5" fill="#D5D2CA"/>
+<text x="858.4000000000001" y="1209" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Research</text>
+<circle cx="896.8000000000001" cy="1191" r="5" fill="#D5D2CA"/>
+<text x="896.8000000000001" y="1209" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Info</text>
+</g>
+<g id="B2 Event detail">
+<text x="1020" y="806" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#B5562B" text-anchor="start">B2 Event detail</text>
+<rect x="1020" y="820" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<text x="1036" y="840" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">9:41</text>
+<rect x="1180" y="832" width="22" height="9" rx="2" fill="none" stroke="#1F2A2E" stroke-width="1"/>
+<rect x="1022" y="850" width="196" height="34" rx="0" fill="#B5562B"/>
+<text x="1032" y="872" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start">‹</text>
+<text x="1120.0" y="872" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">[Event name]</text>
+<rect x="1032" y="894" width="176" height="80" rx="8" fill="#E9E2D0"/>
+<text x="1120.0" y="938.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="middle" font-style="italic">[Event poster]</text>
+<text x="1032" y="994" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A2E" text-anchor="start">[Event name]</text>
+<text x="1032" y="1010" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#6B7478" text-anchor="start">WHEN</text>
+<text x="1032" y="1024" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#1F2A2E" text-anchor="start">[Date] · [Start–end time]</text>
+<text x="1032" y="1044" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#6B7478" text-anchor="start">WHERE</text>
+<text x="1032" y="1058" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#1F2A2E" text-anchor="start">[Venue], [Barangay]</text>
+<rect x="1032" y="1068" width="176" height="5" rx="2" fill="#D5D2CA"/>
+<rect x="1032" y="1078" width="105.6" height="5" rx="2" fill="#D5D2CA"/>
+<rect x="1032" y="1092" width="176" height="30" rx="15" fill="#fff" stroke="#B5562B" stroke-width="1.5"/>
+<text x="1120.0" y="1111" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#B5562B" text-anchor="middle">Get directions</text>
+<rect x="1029" y="1089" width="182" height="36" rx="17" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="1226" y="1098" width="37.2" height="18" rx="9" fill="#FFF4E8" stroke="#F08A24" stroke-width="1.2"/>
+<text x="1244.6" y="1111" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#B65E0E" text-anchor="middle">→ A3</text>
+<rect x="1032" y="1130" width="176" height="30" rx="15" fill="#B5562B"/>
+<text x="1120.0" y="1149" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">Add to my calendar</text>
+<rect x="1029" y="1127" width="182" height="36" rx="17" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+</g>
+<g id="B3 Add to calendar">
+<text x="1320" y="806" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#B5562B" text-anchor="start">B3 Add to calendar</text>
+<rect x="1320" y="820" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<rect x="1322" y="850" width="196" height="34" rx="0" fill="#B5562B"/>
+<text x="1420.0" y="872" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">[Event name]</text>
+<rect x="1332" y="898" width="176" height="6" rx="3" fill="#D5D2CA"/>
+<rect x="1332" y="912" width="136" height="6" rx="3" fill="#D5D2CA"/>
+<rect x="1332" y="926" width="176" height="6" rx="3" fill="#D5D2CA"/>
+<rect x="1332" y="940" width="136" height="6" rx="3" fill="#D5D2CA"/>
+<rect x="1332" y="954" width="176" height="6" rx="3" fill="#D5D2CA"/>
+<rect x="1332" y="968" width="136" height="6" rx="3" fill="#D5D2CA"/>
+<rect x="1322" y="822" width="196" height="396" rx="20" fill="#000" opacity="0.35"/>
+<path d="M1322 1124 Q 1322 1108 1338 1108 L 1502 1108 Q 1518 1108 1518 1124 L 1518 1198 Q 1518 1218 1498 1218 L 1342 1218 Q 1322 1218 1322 1198 Z" fill="#fff"/>
+<rect x="1402.0" y="1116" width="36" height="4" rx="2" fill="#D5D2CA"/>
+<text x="1334" y="1138" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#1F2A2E" text-anchor="start">Add to calendar</text>
+<rect x="1332" y="1150" width="176" height="28" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<text x="1342" y="1162" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">Google Calendar</text>
+<text x="1342" y="1173" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="start">uses phone&#x27;s calendar</text>
+<rect x="1332" y="1184" width="176" height="28" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<text x="1342" y="1196" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">Remind me 1 day before</text>
+<text x="1342" y="1207" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="start">local notification</text>
+</g>
+<path d="M920 1073 L1020 1073" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="930.4" y="1053" width="79.19999999999999" height="17" rx="8" fill="#F6F4EF"/>
+<text x="970.0" y="1065" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#4A5358" text-anchor="middle">Tap an event</text>
+<path d="M1220 1145 L1320 1145" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1222.0" y="1125" width="96.0" height="17" rx="8" fill="#F6F4EF"/>
+<text x="1270.0" y="1137" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#4A5358" text-anchor="middle">Add to calendar</text>
+<text x="720" y="1248" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#6B7478" text-anchor="start">Tapping a highlighted date filters the list below the calendar.</text>
+<g id="C1 Municipal Hall">
+<text x="720" y="1326" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#3B5B8C" text-anchor="start">C1 Municipal Hall</text>
+<rect x="720" y="1340" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<text x="736" y="1360" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">9:41</text>
+<rect x="880" y="1352" width="22" height="9" rx="2" fill="none" stroke="#1F2A2E" stroke-width="1"/>
+<rect x="722" y="1370" width="196" height="34" rx="0" fill="#3B5B8C"/>
+<text x="732" y="1392" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start">‹</text>
+<text x="820.0" y="1392" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Practical info</text>
+<rect x="732" y="1414" width="176" height="60" rx="8" fill="#E9E2D0"/>
+<text x="820.0" y="1448.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="middle" font-style="italic">[Municipal Hall photo]</text>
+<text x="732" y="1492" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#6B7478" text-anchor="start">ADDRESS</text>
+<text x="732" y="1506" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#1F2A2E" text-anchor="start">[Street], Poblacion, Malinao</text>
+<rect x="729" y="1480" width="182" height="32" rx="8" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="926" y="1487" width="37.2" height="18" rx="9" fill="#FFF4E8" stroke="#F08A24" stroke-width="1.2"/>
+<text x="944.6" y="1500" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#B65E0E" text-anchor="middle">→ A3</text>
+<text x="732" y="1526" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#6B7478" text-anchor="start">PHONE</text>
+<text x="732" y="1540" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#1F2A2E" text-anchor="start">[(036) xxx-xxxx]</text>
+<rect x="729" y="1514" width="182" height="32" rx="8" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="926" y="1521" width="60.4" height="18" rx="9" fill="#FFF4E8" stroke="#F08A24" stroke-width="1.2"/>
+<text x="956.2" y="1534" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#B65E0E" text-anchor="middle">→ Dialer</text>
+<text x="732" y="1560" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#6B7478" text-anchor="start">OFFICE HOURS</text>
+<text x="732" y="1574" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#1F2A2E" text-anchor="start">Mon–Fri [8:00 AM–5:00 PM]</text>
+<rect x="732" y="1584" width="176" height="30" rx="15" fill="#fff" stroke="#3B5B8C" stroke-width="1.5"/>
+<text x="820.0" y="1603" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#3B5B8C" text-anchor="middle">All offices &amp; hotlines</text>
+<rect x="729" y="1581" width="182" height="36" rx="17" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="724" y1="1696" x2="916" y2="1696" stroke="#D5D2CA"/>
+<circle cx="743.2" cy="1711" r="5" fill="#D5D2CA"/>
+<text x="743.2" y="1729" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Home</text>
+<circle cx="781.6" cy="1711" r="5" fill="#D5D2CA"/>
+<text x="781.6" y="1729" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Spots</text>
+<circle cx="820.0" cy="1711" r="5" fill="#D5D2CA"/>
+<text x="820.0" y="1729" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Events</text>
+<circle cx="858.4000000000001" cy="1711" r="5" fill="#D5D2CA"/>
+<text x="858.4000000000001" y="1729" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Research</text>
+<circle cx="896.8000000000001" cy="1711" r="5" fill="#3B5B8C"/>
+<text x="896.8000000000001" y="1729" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="700" fill="#3B5B8C" text-anchor="middle">Info</text>
+</g>
+<g id="C2 Offices &amp; hotlines">
+<text x="1020" y="1326" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#3B5B8C" text-anchor="start">C2 Offices &amp; hotlines</text>
+<rect x="1020" y="1340" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<text x="1036" y="1360" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">9:41</text>
+<rect x="1180" y="1352" width="22" height="9" rx="2" fill="none" stroke="#1F2A2E" stroke-width="1"/>
+<rect x="1022" y="1370" width="196" height="34" rx="0" fill="#3B5B8C"/>
+<text x="1032" y="1392" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start">‹</text>
+<text x="1120.0" y="1392" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Offices &amp; hotlines</text>
+<rect x="1032" y="1414" width="176" height="26" rx="13" fill="#F1F1EE" stroke="#D5D2CA" stroke-width="1"/>
+<circle cx="1046" cy="1426" r="4" fill="none" stroke="#6B7478" stroke-width="1.5"/><line x1="1049" y1="1429" x2="1052" y2="1432" stroke="#6B7478" stroke-width="1.5"/>
+<text x="1058" y="1431" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="start">Search an office</text>
+<rect x="1032" y="1448" width="176" height="44" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<rect x="1038" y="1454" width="32" height="32" rx="6" fill="#E9E2D0"/>
+<text x="1078" y="1467" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">Tourism Office</text>
+<text x="1078" y="1481" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#6B7478" text-anchor="start">[Phone] · [Hours]</text>
+<rect x="1029" y="1445" width="182" height="50" rx="10" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="1032" y="1498" width="176" height="44" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<rect x="1038" y="1504" width="32" height="32" rx="6" fill="#E9E2D0"/>
+<text x="1078" y="1517" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">Mayor&#x27;s Office</text>
+<text x="1078" y="1531" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#6B7478" text-anchor="start">[Phone] · [Hours]</text>
+<rect x="1032" y="1548" width="176" height="44" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<rect x="1038" y="1554" width="32" height="32" rx="6" fill="#E9E2D0"/>
+<text x="1078" y="1567" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">MDRRMO / Emergency</text>
+<text x="1078" y="1581" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#6B7478" text-anchor="start">[Hotline]</text>
+<rect x="1032" y="1598" width="176" height="44" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<rect x="1038" y="1604" width="32" height="32" rx="6" fill="#E9E2D0"/>
+<text x="1078" y="1617" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">Police / Health center</text>
+<text x="1078" y="1631" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#6B7478" text-anchor="start">[Hotline]</text>
+</g>
+<g id="C3 Contact action">
+<text x="1320" y="1326" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#3B5B8C" text-anchor="start">C3 Contact action</text>
+<rect x="1320" y="1340" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<rect x="1322" y="1370" width="196" height="34" rx="0" fill="#3B5B8C"/>
+<text x="1420.0" y="1392" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Tourism Office</text>
+<rect x="1332" y="1418" width="176" height="6" rx="3" fill="#D5D2CA"/>
+<rect x="1332" y="1432" width="136" height="6" rx="3" fill="#D5D2CA"/>
+<rect x="1332" y="1446" width="176" height="6" rx="3" fill="#D5D2CA"/>
+<rect x="1332" y="1460" width="136" height="6" rx="3" fill="#D5D2CA"/>
+<rect x="1332" y="1474" width="176" height="6" rx="3" fill="#D5D2CA"/>
+<rect x="1332" y="1488" width="136" height="6" rx="3" fill="#D5D2CA"/>
+<rect x="1322" y="1342" width="196" height="396" rx="20" fill="#000" opacity="0.35"/>
+<path d="M1322 1610 Q 1322 1594 1338 1594 L 1502 1594 Q 1518 1594 1518 1610 L 1518 1718 Q 1518 1738 1498 1738 L 1342 1738 Q 1322 1738 1322 1718 Z" fill="#fff"/>
+<rect x="1402.0" y="1602" width="36" height="4" rx="2" fill="#D5D2CA"/>
+<text x="1334" y="1624" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#1F2A2E" text-anchor="start">Contact Tourism Office</text>
+<rect x="1332" y="1636" width="176" height="28" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<text x="1342" y="1648" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">Call [(036) xxx-xxxx]</text>
+<text x="1342" y="1659" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="start">opens phone dialer</text>
+<rect x="1332" y="1670" width="176" height="28" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<text x="1342" y="1682" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">Email</text>
+<text x="1342" y="1693" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="start">opens mail app</text>
+<rect x="1332" y="1704" width="176" height="28" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<text x="1342" y="1716" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">Copy number</text>
+<text x="1342" y="1727" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="start">to clipboard</text>
+</g>
+<rect x="1620" y="1640" width="200" height="70" rx="12" fill="#fff" stroke="#3B5B8C" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1720.0" y="1670" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A2E" text-anchor="middle">Phone dialer / Mail</text>
+<text x="1720.0" y="1688" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="middle">system app</text>
+<path d="M920 1599 L1020 1599" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="933.2" y="1579" width="73.6" height="17" rx="8" fill="#F6F4EF"/>
+<text x="970.0" y="1591" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#4A5358" text-anchor="middle">All offices</text>
+<path d="M1220 1470 L1320 1470" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1227.6" y="1450" width="84.8" height="17" rx="8" fill="#F6F4EF"/>
+<text x="1270.0" y="1462" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#4A5358" text-anchor="middle">Tap an office</text>
+<path d="M1520 1675 L1620 1675" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1530.4" y="1655" width="79.19999999999999" height="17" rx="8" fill="#F6F4EF"/>
+<text x="1570.0" y="1667" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#4A5358" text-anchor="middle">Call / Email</text>
+<g id="D0 Research home">
+<text x="720" y="2366" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#6A4C93" text-anchor="start">D0 Research home</text>
+<rect x="720" y="2380" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<text x="736" y="2400" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">9:41</text>
+<rect x="880" y="2392" width="22" height="9" rx="2" fill="none" stroke="#1F2A2E" stroke-width="1"/>
+<rect x="722" y="2410" width="196" height="34" rx="0" fill="#6A4C93"/>
+<text x="732" y="2432" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start">‹</text>
+<text x="820.0" y="2432" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Research Mode</text>
+<rect x="732" y="2454" width="176" height="26" rx="13" fill="#F1F1EE" stroke="#D5D2CA" stroke-width="1"/>
+<circle cx="746" cy="2466" r="4" fill="none" stroke="#6B7478" stroke-width="1.5"/><line x1="749" y1="2469" x2="752" y2="2472" stroke="#6B7478" stroke-width="1.5"/>
+<text x="758" y="2471" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="start">Search history, people, places</text>
+<rect x="729" y="2451" width="182" height="32" rx="15" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="732" y="2498" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="start">For students and researchers. Every entry</text>
+<text x="732" y="2512" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="start">links to a citable source.</text>
+<rect x="732.0" y="2520" width="84.0" height="58" rx="10" fill="#E9E2D0"/>
+<text x="774.0" y="2554" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#1F2A2E" text-anchor="middle">History timeline</text>
+<rect x="729.0" y="2517" width="90.0" height="64" rx="12" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="824.0" y="2520" width="84.0" height="58" rx="10" fill="#E9E2D0"/>
+<text x="866.0" y="2554" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#1F2A2E" text-anchor="middle">Historical sites</text>
+<rect x="821.0" y="2517" width="90.0" height="64" rx="12" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="732" y="2602" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A2E" text-anchor="start">Recently viewed</text>
+<rect x="732" y="2608" width="176" height="44" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<rect x="738" y="2614" width="32" height="32" rx="6" fill="#E9E2D0"/>
+<text x="778" y="2627" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">[Entry title]</text>
+<text x="778" y="2641" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#6B7478" text-anchor="start">[Year]</text>
+<line x1="724" y1="2736" x2="916" y2="2736" stroke="#D5D2CA"/>
+<circle cx="743.2" cy="2751" r="5" fill="#D5D2CA"/>
+<text x="743.2" y="2769" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Home</text>
+<circle cx="781.6" cy="2751" r="5" fill="#D5D2CA"/>
+<text x="781.6" y="2769" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Spots</text>
+<circle cx="820.0" cy="2751" r="5" fill="#D5D2CA"/>
+<text x="820.0" y="2769" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Events</text>
+<circle cx="858.4000000000001" cy="2751" r="5" fill="#6A4C93"/>
+<text x="858.4000000000001" y="2769" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="700" fill="#6A4C93" text-anchor="middle">Research</text>
+<circle cx="896.8000000000001" cy="2751" r="5" fill="#D5D2CA"/>
+<text x="896.8000000000001" y="2769" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Info</text>
+</g>
+<line x1="920" y1="2600" x2="960" y2="2600" stroke="#4A5358" stroke-width="2"/>
+<line x1="960" y1="1980" x2="960" y2="3020" stroke="#4A5358" stroke-width="2"/>
+<path d="M960 1980 L1020 1980" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M960 2500 L1020 2500" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M960 3020 L1020 3020" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<text x="720" y="2808" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#6B7478" text-anchor="start">Search bar → Search; tiles → Timeline / Sites.</text>
+<g id="D1 History timeline">
+<text x="1020" y="1846" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#6A4C93" text-anchor="start">D1 History timeline</text>
+<rect x="1020" y="1860" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<text x="1036" y="1880" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">9:41</text>
+<rect x="1180" y="1872" width="22" height="9" rx="2" fill="none" stroke="#1F2A2E" stroke-width="1"/>
+<rect x="1022" y="1890" width="196" height="34" rx="0" fill="#6A4C93"/>
+<text x="1032" y="1912" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start">‹</text>
+<text x="1120.0" y="1912" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">History timeline</text>
+<rect x="1032" y="1934" width="51.2" height="18" rx="9" fill="#6A4C93"/>
+<text x="1057.6" y="1946" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#fff" text-anchor="middle">All eras</text>
+<rect x="1088.2" y="1934" width="45.800000000000004" height="18" rx="9" fill="#E9E2D0"/>
+<text x="1111.1000000000001" y="1946" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#1F2A2E" text-anchor="middle">[Era 1]</text>
+<rect x="1139.0" y="1934" width="45.800000000000004" height="18" rx="9" fill="#E9E2D0"/>
+<text x="1161.9" y="1946" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#1F2A2E" text-anchor="middle">[Era 2]</text>
+<circle cx="1040" cy="1974" r="5" fill="#6A4C93"/>
+<line x1="1040" y1="1979" x2="1040" y2="2004" stroke="#D5D2CA" stroke-width="2"/>
+<text x="1054" y="1972" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#6A4C93" text-anchor="start">[Year]</text>
+<text x="1054" y="1985" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">[Event title]</text>
+<circle cx="1040" cy="2018" r="5" fill="#6A4C93"/>
+<line x1="1040" y1="2023" x2="1040" y2="2048" stroke="#D5D2CA" stroke-width="2"/>
+<text x="1054" y="2016" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#6A4C93" text-anchor="start">[Year]</text>
+<text x="1054" y="2029" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">[Event title]</text>
+<rect x="1048" y="2002" width="160" height="34" rx="8" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="1040" cy="2062" r="5" fill="#6A4C93"/>
+<line x1="1040" y1="2067" x2="1040" y2="2092" stroke="#D5D2CA" stroke-width="2"/>
+<text x="1054" y="2060" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#6A4C93" text-anchor="start">[Year]</text>
+<text x="1054" y="2073" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">[Event title]</text>
+<circle cx="1040" cy="2106" r="5" fill="#6A4C93"/>
+<line x1="1040" y1="2111" x2="1040" y2="2136" stroke="#D5D2CA" stroke-width="2"/>
+<text x="1054" y="2104" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#6A4C93" text-anchor="start">[Year]</text>
+<text x="1054" y="2117" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">[Event title]</text>
+<circle cx="1040" cy="2150" r="5" fill="#6A4C93"/>
+<line x1="1040" y1="2155" x2="1040" y2="2180" stroke="#D5D2CA" stroke-width="2"/>
+<text x="1054" y="2148" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#6A4C93" text-anchor="start">[Year]</text>
+<text x="1054" y="2161" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">[Event title]</text>
+<line x1="1024" y1="2216" x2="1216" y2="2216" stroke="#D5D2CA"/>
+<circle cx="1043.2" cy="2231" r="5" fill="#D5D2CA"/>
+<text x="1043.2" y="2249" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Home</text>
+<circle cx="1081.6000000000001" cy="2231" r="5" fill="#D5D2CA"/>
+<text x="1081.6000000000001" y="2249" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Spots</text>
+<circle cx="1120.0" cy="2231" r="5" fill="#D5D2CA"/>
+<text x="1120.0" y="2249" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Events</text>
+<circle cx="1158.4" cy="2231" r="5" fill="#6A4C93"/>
+<text x="1158.4" y="2249" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="700" fill="#6A4C93" text-anchor="middle">Research</text>
+<circle cx="1196.8" cy="2231" r="5" fill="#D5D2CA"/>
+<text x="1196.8" y="2249" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Info</text>
+</g>
+<g id="D2 Timeline entry">
+<text x="1320" y="1846" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#6A4C93" text-anchor="start">D2 Timeline entry</text>
+<rect x="1320" y="1860" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<text x="1336" y="1880" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">9:41</text>
+<rect x="1480" y="1872" width="22" height="9" rx="2" fill="none" stroke="#1F2A2E" stroke-width="1"/>
+<rect x="1322" y="1890" width="196" height="34" rx="0" fill="#6A4C93"/>
+<text x="1332" y="1912" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start">‹</text>
+<text x="1420.0" y="1912" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">[Year]</text>
+<rect x="1332" y="1934" width="176" height="64" rx="8" fill="#E9E2D0"/>
+<text x="1420.0" y="1970.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="middle" font-style="italic">[Archival photo, if provided]</text>
+<text x="1332" y="2018" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A2E" text-anchor="start">[Event title]</text>
+<text x="1332" y="2034" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="start">[Year] · [Era]</text>
+<rect x="1332" y="2038" width="176" height="5" rx="2" fill="#D5D2CA"/>
+<rect x="1332" y="2048" width="176" height="5" rx="2" fill="#D5D2CA"/>
+<rect x="1332" y="2058" width="176" height="5" rx="2" fill="#D5D2CA"/>
+<rect x="1332" y="2068" width="105.6" height="5" rx="2" fill="#D5D2CA"/>
+<rect x="1332" y="2082" width="176" height="52" rx="8" fill="#F4F0FA" stroke="#CDBEE3" stroke-width="1"/>
+<text x="1340" y="2096" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#6A4C93" text-anchor="start">Sources</text>
+<text x="1340" y="2110" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="start">[1] [Author], [Title], [Year]</text>
+<text x="1340" y="2123" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="start">[2] [Municipal archive ref.]</text>
+<rect x="1332" y="2142" width="176" height="30" rx="15" fill="#6A4C93"/>
+<text x="1420.0" y="2161" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">Cite this source</text>
+<rect x="1329" y="2139" width="182" height="36" rx="17" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="1332" y="2180" width="176" height="30" rx="15" fill="#fff" stroke="#6A4C93" stroke-width="1.5"/>
+<text x="1420.0" y="2199" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#6A4C93" text-anchor="middle">Related historical site</text>
+<rect x="1329" y="2177" width="182" height="36" rx="17" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="1526" y="2186" width="37.2" height="18" rx="9" fill="#FFF4E8" stroke="#F08A24" stroke-width="1.2"/>
+<text x="1544.6" y="2199" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#B65E0E" text-anchor="middle">→ D6</text>
+</g>
+<g id="D3 Cite this source">
+<text x="1620" y="1846" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#6A4C93" text-anchor="start">D3 Cite this source</text>
+<rect x="1620" y="1860" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<rect x="1622" y="1890" width="196" height="34" rx="0" fill="#6A4C93"/>
+<text x="1720.0" y="1912" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">[Event title]</text>
+<rect x="1632" y="1938" width="176" height="6" rx="3" fill="#D5D2CA"/>
+<rect x="1632" y="1952" width="136" height="6" rx="3" fill="#D5D2CA"/>
+<rect x="1632" y="1966" width="176" height="6" rx="3" fill="#D5D2CA"/>
+<rect x="1632" y="1980" width="136" height="6" rx="3" fill="#D5D2CA"/>
+<rect x="1632" y="1994" width="176" height="6" rx="3" fill="#D5D2CA"/>
+<rect x="1632" y="2008" width="136" height="6" rx="3" fill="#D5D2CA"/>
+<rect x="1622" y="1862" width="196" height="396" rx="20" fill="#000" opacity="0.35"/>
+<path d="M1622 2096 Q 1622 2080 1638 2080 L 1802 2080 Q 1818 2080 1818 2096 L 1818 2238 Q 1818 2258 1798 2258 L 1642 2258 Q 1622 2258 1622 2238 Z" fill="#fff"/>
+<rect x="1702.0" y="2088" width="36" height="4" rx="2" fill="#D5D2CA"/>
+<text x="1634" y="2110" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#1F2A2E" text-anchor="start">Cite this source</text>
+<rect x="1632" y="2122" width="176" height="28" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<text x="1642" y="2134" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">APA</text>
+<text x="1642" y="2145" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="start">[Author]. ([Year]). [Title]…</text>
+<rect x="1632" y="2156" width="176" height="28" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<text x="1642" y="2168" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">MLA</text>
+<text x="1642" y="2179" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="start">[Author]. [Title]. [Year]…</text>
+<rect x="1632" y="2190" width="176" height="28" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<text x="1642" y="2202" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">Copy citation</text>
+<text x="1642" y="2213" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="start">to clipboard</text>
+<rect x="1632" y="2224" width="176" height="28" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<text x="1642" y="2236" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">Share</text>
+<text x="1642" y="2247" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="start">system share sheet</text>
+</g>
+<path d="M1220 2019 L1320 2019" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1230.4" y="1999" width="79.19999999999999" height="17" rx="8" fill="#F6F4EF"/>
+<text x="1270.0" y="2011" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#4A5358" text-anchor="middle">Tap an entry</text>
+<path d="M1520 2157 L1620 2157" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1552.8" y="2137" width="34.4" height="17" rx="8" fill="#F6F4EF"/>
+<text x="1570.0" y="2149" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#4A5358" text-anchor="middle">Cite</text>
+<g id="D4 Search results">
+<text x="1020" y="2366" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#6A4C93" text-anchor="start">D4 Search results</text>
+<rect x="1020" y="2380" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<text x="1036" y="2400" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">9:41</text>
+<rect x="1180" y="2392" width="22" height="9" rx="2" fill="none" stroke="#1F2A2E" stroke-width="1"/>
+<rect x="1022" y="2410" width="196" height="34" rx="0" fill="#6A4C93"/>
+<text x="1032" y="2432" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start">‹</text>
+<text x="1120.0" y="2432" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Search</text>
+<rect x="1032" y="2454" width="176" height="26" rx="13" fill="#F1F1EE" stroke="#D5D2CA" stroke-width="1"/>
+<circle cx="1046" cy="2466" r="4" fill="none" stroke="#6B7478" stroke-width="1.5"/><line x1="1049" y1="2469" x2="1052" y2="2472" stroke="#6B7478" stroke-width="1.5"/>
+<text x="1058" y="2471" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="start">[query]</text>
+<rect x="1032" y="2488" width="24.200000000000003" height="18" rx="9" fill="#6A4C93"/>
+<text x="1044.1" y="2500" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#fff" text-anchor="middle">All</text>
+<rect x="1061.2" y="2488" width="51.2" height="18" rx="9" fill="#E9E2D0"/>
+<text x="1086.8" y="2500" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#1F2A2E" text-anchor="middle">Timeline</text>
+<rect x="1117.4" y="2488" width="35.0" height="18" rx="9" fill="#E9E2D0"/>
+<text x="1134.9" y="2500" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#1F2A2E" text-anchor="middle">Sites</text>
+<rect x="1157.4" y="2488" width="35.0" height="18" rx="9" fill="#E9E2D0"/>
+<text x="1174.9" y="2500" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#1F2A2E" text-anchor="middle">Spots</text>
+<rect x="1032" y="2514" width="176" height="44" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<rect x="1038" y="2520" width="32" height="32" rx="6" fill="#E9E2D0"/>
+<text x="1078" y="2533" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">[Timeline entry]</text>
+<text x="1078" y="2547" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#6B7478" text-anchor="start">Timeline · [Year]</text>
+<rect x="1029" y="2511" width="182" height="50" rx="10" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="1226" y="2527" width="37.2" height="18" rx="9" fill="#FFF4E8" stroke="#F08A24" stroke-width="1.2"/>
+<text x="1244.6" y="2540" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#B65E0E" text-anchor="middle">→ D2</text>
+<rect x="1032" y="2564" width="176" height="44" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<rect x="1038" y="2570" width="32" height="32" rx="6" fill="#E9E2D0"/>
+<text x="1078" y="2583" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">[Historical site]</text>
+<text x="1078" y="2597" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#6B7478" text-anchor="start">Site · [Barangay]</text>
+<rect x="1029" y="2561" width="182" height="50" rx="10" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="1226" y="2577" width="37.2" height="18" rx="9" fill="#FFF4E8" stroke="#F08A24" stroke-width="1.2"/>
+<text x="1244.6" y="2590" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#B65E0E" text-anchor="middle">→ D6</text>
+<rect x="1032" y="2614" width="176" height="44" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<rect x="1038" y="2620" width="32" height="32" rx="6" fill="#E9E2D0"/>
+<text x="1078" y="2633" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">[Tourist spot]</text>
+<text x="1078" y="2647" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#6B7478" text-anchor="start">Spot · [Barangay]</text>
+<rect x="1029" y="2611" width="182" height="50" rx="10" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="1226" y="2627" width="37.2" height="18" rx="9" fill="#FFF4E8" stroke="#F08A24" stroke-width="1.2"/>
+<text x="1244.6" y="2640" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#B65E0E" text-anchor="middle">→ A2</text>
+<line x1="1024" y1="2736" x2="1216" y2="2736" stroke="#D5D2CA"/>
+<circle cx="1043.2" cy="2751" r="5" fill="#D5D2CA"/>
+<text x="1043.2" y="2769" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Home</text>
+<circle cx="1081.6000000000001" cy="2751" r="5" fill="#D5D2CA"/>
+<text x="1081.6000000000001" y="2769" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Spots</text>
+<circle cx="1120.0" cy="2751" r="5" fill="#D5D2CA"/>
+<text x="1120.0" y="2769" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Events</text>
+<circle cx="1158.4" cy="2751" r="5" fill="#6A4C93"/>
+<text x="1158.4" y="2769" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="700" fill="#6A4C93" text-anchor="middle">Research</text>
+<circle cx="1196.8" cy="2751" r="5" fill="#D5D2CA"/>
+<text x="1196.8" y="2769" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Info</text>
+</g>
+<g id="D4b No results">
+<text x="1320" y="2366" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#6A4C93" text-anchor="start">D4b No results</text>
+<rect x="1320" y="2380" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<text x="1336" y="2400" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">9:41</text>
+<rect x="1480" y="2392" width="22" height="9" rx="2" fill="none" stroke="#1F2A2E" stroke-width="1"/>
+<rect x="1322" y="2410" width="196" height="34" rx="0" fill="#6A4C93"/>
+<text x="1332" y="2432" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start">‹</text>
+<text x="1420.0" y="2432" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Search</text>
+<rect x="1332" y="2454" width="176" height="26" rx="13" fill="#F1F1EE" stroke="#D5D2CA" stroke-width="1"/>
+<circle cx="1346" cy="2466" r="4" fill="none" stroke="#6B7478" stroke-width="1.5"/><line x1="1349" y1="2469" x2="1352" y2="2472" stroke="#6B7478" stroke-width="1.5"/>
+<text x="1358" y="2471" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="start">[query]</text>
+<rect x="1332" y="2528" width="176" height="70" rx="8" fill="#E9E2D0"/>
+<text x="1420.0" y="2567.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="middle" font-style="italic">[Illustration]</text>
+<text x="1420.0" y="2618" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A2E" text-anchor="middle">No matches yet</text>
+<text x="1420.0" y="2634" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="middle">Try another spelling, or browse</text>
+<text x="1420.0" y="2648" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="middle">the timeline.</text>
+<rect x="1332" y="2662" width="176" height="30" rx="15" fill="#fff" stroke="#6A4C93" stroke-width="1.5"/>
+<text x="1420.0" y="2681" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#6A4C93" text-anchor="middle">Browse timeline</text>
+<rect x="1329" y="2659" width="182" height="36" rx="17" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="1526" y="2668" width="37.2" height="18" rx="9" fill="#FFF4E8" stroke="#F08A24" stroke-width="1.2"/>
+<text x="1544.6" y="2681" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#B65E0E" text-anchor="middle">→ D1</text>
+</g>
+<path d="M1220 2700 L1320 2700" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1238.8" y="2680" width="62.4" height="17" rx="8" fill="#F6F4EF"/>
+<text x="1270.0" y="2692" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#4A5358" text-anchor="middle">0 results</text>
+<g id="D5 Historical sites">
+<text x="1020" y="2886" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#6A4C93" text-anchor="start">D5 Historical sites</text>
+<rect x="1020" y="2900" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<text x="1036" y="2920" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">9:41</text>
+<rect x="1180" y="2912" width="22" height="9" rx="2" fill="none" stroke="#1F2A2E" stroke-width="1"/>
+<rect x="1022" y="2930" width="196" height="34" rx="0" fill="#6A4C93"/>
+<text x="1032" y="2952" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start">‹</text>
+<text x="1120.0" y="2952" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Historical sites</text>
+<rect x="1032" y="2974" width="29.6" height="18" rx="9" fill="#6A4C93"/>
+<text x="1046.8" y="2986" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#fff" text-anchor="middle">List</text>
+<rect x="1066.6" y="2974" width="24.200000000000003" height="18" rx="9" fill="#E9E2D0"/>
+<text x="1078.6999999999998" y="2986" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#1F2A2E" text-anchor="middle">Map</text>
+<rect x="1032" y="3000" width="176" height="44" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<rect x="1038" y="3006" width="32" height="32" rx="6" fill="#E9E2D0"/>
+<text x="1078" y="3019" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">[Site name 1]</text>
+<text x="1078" y="3033" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#6B7478" text-anchor="start">[Barangay] · [Period]</text>
+<rect x="1029" y="2997" width="182" height="50" rx="10" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="1032" y="3050" width="176" height="44" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<rect x="1038" y="3056" width="32" height="32" rx="6" fill="#E9E2D0"/>
+<text x="1078" y="3069" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">[Site name 2]</text>
+<text x="1078" y="3083" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#6B7478" text-anchor="start">[Barangay] · [Period]</text>
+<rect x="1032" y="3100" width="176" height="44" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<rect x="1038" y="3106" width="32" height="32" rx="6" fill="#E9E2D0"/>
+<text x="1078" y="3119" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">[Site name 3]</text>
+<text x="1078" y="3133" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#6B7478" text-anchor="start">[Barangay] · [Period]</text>
+<rect x="1032" y="3150" width="176" height="44" rx="8" fill="#FAFAF8" stroke="#D5D2CA" stroke-width="1"/>
+<rect x="1038" y="3156" width="32" height="32" rx="6" fill="#E9E2D0"/>
+<text x="1078" y="3169" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A2E" text-anchor="start">[Site name 4]</text>
+<text x="1078" y="3183" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#6B7478" text-anchor="start">[Barangay] · [Period]</text>
+<line x1="1024" y1="3256" x2="1216" y2="3256" stroke="#D5D2CA"/>
+<circle cx="1043.2" cy="3271" r="5" fill="#D5D2CA"/>
+<text x="1043.2" y="3289" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Home</text>
+<circle cx="1081.6000000000001" cy="3271" r="5" fill="#D5D2CA"/>
+<text x="1081.6000000000001" y="3289" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Spots</text>
+<circle cx="1120.0" cy="3271" r="5" fill="#D5D2CA"/>
+<text x="1120.0" y="3289" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Events</text>
+<circle cx="1158.4" cy="3271" r="5" fill="#6A4C93"/>
+<text x="1158.4" y="3289" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="700" fill="#6A4C93" text-anchor="middle">Research</text>
+<circle cx="1196.8" cy="3271" r="5" fill="#D5D2CA"/>
+<text x="1196.8" y="3289" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="400" fill="#6B7478" text-anchor="middle">Info</text>
+</g>
+<g id="D6 Site detail">
+<text x="1320" y="2886" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#6A4C93" text-anchor="start">D6 Site detail</text>
+<rect x="1320" y="2900" width="200" height="400" rx="22" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="3"/>
+<text x="1336" y="2920" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#1F2A2E" text-anchor="start">9:41</text>
+<rect x="1480" y="2912" width="22" height="9" rx="2" fill="none" stroke="#1F2A2E" stroke-width="1"/>
+<rect x="1322" y="2930" width="196" height="34" rx="0" fill="#6A4C93"/>
+<text x="1332" y="2952" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start">‹</text>
+<text x="1420.0" y="2952" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">[Site name]</text>
+<rect x="1332" y="2974" width="176" height="64" rx="8" fill="#E9E2D0"/>
+<text x="1420.0" y="3010.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="middle" font-style="italic">[Photo]</text>
+<text x="1332" y="3058" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A2E" text-anchor="start">[Site name]</text>
+<text x="1332" y="3074" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#6B7478" text-anchor="start">[Barangay] · [Period]</text>
+<rect x="1332" y="3078" width="176" height="5" rx="2" fill="#D5D2CA"/>
+<rect x="1332" y="3088" width="176" height="5" rx="2" fill="#D5D2CA"/>
+<rect x="1332" y="3098" width="105.6" height="5" rx="2" fill="#D5D2CA"/>
+<rect x="1332" y="3112" width="176" height="52" rx="8" fill="#F4F0FA" stroke="#CDBEE3" stroke-width="1"/>
+<text x="1340" y="3126" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#6A4C93" text-anchor="start">Sources</text>
+<text x="1340" y="3140" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="start">[1] [Source title], [Year]</text>
+<text x="1340" y="3153" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="400" fill="#1F2A2E" text-anchor="start">[2] [Marker / NHCP ref., if any]</text>
+<rect x="1332" y="3172" width="176" height="30" rx="15" fill="#fff" stroke="#6A4C93" stroke-width="1.5"/>
+<text x="1420.0" y="3191" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#6A4C93" text-anchor="middle">Cite this source</text>
+<rect x="1329" y="3169" width="182" height="36" rx="17" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="1526" y="3178" width="37.2" height="18" rx="9" fill="#FFF4E8" stroke="#F08A24" stroke-width="1.2"/>
+<text x="1544.6" y="3191" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#B65E0E" text-anchor="middle">→ D3</text>
+<rect x="1332" y="3210" width="176" height="30" rx="15" fill="#fff" stroke="#6A4C93" stroke-width="1.5"/>
+<text x="1420.0" y="3229" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#6A4C93" text-anchor="middle">Get directions</text>
+<rect x="1329" y="3207" width="182" height="36" rx="17" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="1526" y="3216" width="37.2" height="18" rx="9" fill="#FFF4E8" stroke="#F08A24" stroke-width="1.2"/>
+<text x="1544.6" y="3229" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#B65E0E" text-anchor="middle">→ A3</text>
+</g>
+<path d="M1220 3022 L1320 3022" fill="none" stroke="#4A5358" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1236.0" y="3002" width="68.0" height="17" rx="8" fill="#F6F4EF"/>
+<text x="1270.0" y="3014" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#4A5358" text-anchor="middle">Tap a site</text>
+<rect x="60" y="3360" width="1840" height="200" rx="16" fill="#fff" stroke="#E4E0D6" stroke-width="1"/>
+<text x="90" y="3398" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#1F2A2E" text-anchor="start">Notes for the team</text>
+<text x="90" y="3430" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6B7478" text-anchor="start">• All names, dates, contacts, hours and sources shown are placeholders. Research content (timeline, sites, citations) will come from the Mayor&#x27;s office; publish an entry only once it has a verified source.</text>
+<text x="90" y="3454" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6B7478" text-anchor="start">• Each research entry needs: title, year/era, summary, at least one source (author, title, year, archive/reference), and an optional photo with credit. D3 builds APA / MLA from those fields.</text>
+<text x="90" y="3478" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6B7478" text-anchor="start">• Orange &quot;→ X&quot; tags mark a jump to another screen in the flow (e.g. → A3 reuses the one Directions screen; A3 hands off to the phone&#x27;s Maps app).</text>
+<text x="90" y="3502" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6B7478" text-anchor="start">• Offline: cache spots, Municipal Hall info and the timeline so the app works with weak signal; show a &#x27;last updated [date]&#x27; line on each screen.</text>
+<text x="90" y="3526" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6B7478" text-anchor="start">• Admin side (not drawn): Tourism Office staff update events and spots; the Mayor&#x27;s office approves research entries.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjMGY2MzliOC01ODhlLTRhNTMtOTE4NS1kNDIxYzUyMzRkZDEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaG2KQAH1AL+1uzU6XMjfSKkAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowMjdmMThlNS1lOWQ0LTQzYTMtOGIyYy02NGJkM2Y5NzNlZjBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoV9bxQTie/UCx1NitPx2CPwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg9Kk3qq8JzihlrXxPiUFBMzN2HujfWeCHrZQzvu2RTD+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaM98Lz/ovJLZ+52DfM/kTcMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRKAAAAAAAAAAAAAGRoYXNoWCBt2G6GbZ+o0sfqFOIZCx8Cc5w8dthlq1sHmTirEjrViGRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBoAAVB5Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmMwZjYzOWI4LTU4OGUtNGE1My05MTg1LWQ0MjFjNTIzNGRkMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjE2MWRmZmIzLTgyYmQtNGJiNS1hNjMzLWQxNDdhZTU5MDAxYXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCD0qTeqrwnOKGWtfE+JQUEzM3Ye6N9Z4IetlDO+7ZFMP6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggoMpcWSK6HM96Ndfv7OHGJd9jYfNvLOXWLZm7kVxyKw6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggwL4VSDixSKEITehTs1X6gOdGHSypQxOjLPSdezEOSMx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEWjEcTOqOzrDQVZNDDd1moSROhmbPT319yDKT/Ssefgwquymo42tckMCbyMctdmMr1ZJ89KKrk6JMa/9G/J1Po=</c2pa:manifest></metadata></svg>
