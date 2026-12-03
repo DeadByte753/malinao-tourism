@@ -77,6 +77,66 @@ body {
   font-size: clamp(1rem, 2.5vw, 1.25rem);
 }
 
+/* Content sections */
+.content-section {
+  padding: 2rem 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.content-section h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: #0b5d4b;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.card {
+  border: 1px solid #d9e2ec;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  background: #ffffff;
+}
+
+.card-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.375rem;
+  margin-bottom: 0.75rem;
+}
+
+.card-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e4ecea;
+  color: #52606d;
+  font-size: 0.9rem;
+}
+
+.card-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.card-text {
+  margin: 0 0 0.5rem;
+}
+
+.card-date {
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+  color: #0b5d4b;
+}
+
 /* Footer */
 .site-footer {
   padding: 1rem;
@@ -110,5 +170,9 @@ body {
 
   .hero {
     padding: 4rem 2rem;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
   }
 }
