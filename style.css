@@ -7,8 +7,8 @@
      listing is a stop on it;
    - wider screens: it becomes the section rail, drawn as far as
      the section you are reading.
-   The hero river draws itself once on load; that is the only
-   unprompted motion on the page.
+   The hero river draws itself once on load, then a faint highlight
+   drifts along it now and then; that is the only unprompted motion.
 
    Section colours follow the Figma flow: green = spots,
    rust = events, blue = practical info, purple = research.
@@ -27,7 +27,12 @@
 
 :root {
   /* River */
-  --riverbed: #14323b;      /* text, header, footer */
+  --riverbed: #14323b;      /* brand colour: splash, monogram */
+  --frame: #14323b;         /* header, footer */
+  --ink: #14323b;           /* text */
+  --on-tone: #ffffff;       /* text on a filled section colour */
+  --shimmer: rgb(255 255 255 / 0.75);
+  --glow: none;
   --shallows: #eaf2f0;      /* page */
   --current: #4e7f93;       /* the river line; graphics and focus rings only, never text */
   --water: #bcd6db;         /* the river's body */
@@ -44,7 +49,8 @@
   --events-soft: #f6e7dd;
   --info: #3b5b8c;
   --info-soft: #d9e3ef;
-  --research: #6a4c93;      /* reserved for Research Mode */
+  --research: #6a4c93;
+  --research-soft: #e8e0f2;
 
   /* Nigo weave: splash screen and app icon only */
   --bamboo: #e2cc97;
@@ -65,7 +71,7 @@
   --wave-water: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='120' viewBox='0 0 22 120'%3E%3Cpath d='M11 -60C5 -40 5 -20 11 0C17 20 17 40 11 60S5 100 11 120S17 160 11 180' fill='none' stroke='%23000' stroke-width='9'/%3E%3C/svg%3E");
   --wave-current: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='120' viewBox='0 0 22 120'%3E%3Cpath d='M11 -60C5 -40 5 -20 11 0C17 20 17 40 11 60S5 100 11 120S17 160 11 180' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E");
 
-  --tone: var(--riverbed);
+  --tone: var(--ink);
   --tone-soft: var(--water);
 }
 
@@ -78,7 +84,8 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  background: var(--riverbed);
+  background: var(--frame);
+  color-scheme: light dark;
 }
 
 body {
@@ -86,7 +93,7 @@ body {
   font-family: var(--font);
   font-size: 1.0625rem;
   line-height: 1.6;
-  color: var(--riverbed);
+  color: var(--ink);
   background: var(--shallows);
   -webkit-font-smoothing: antialiased;
 }
@@ -103,7 +110,7 @@ a {
 
 ::selection {
   background: var(--water);
-  color: var(--riverbed);
+  color: var(--ink);
 }
 
 :focus-visible {
@@ -136,7 +143,7 @@ a {
   z-index: 100;
   padding: 0.5rem 0.875rem;
   font-weight: 700;
-  color: var(--riverbed);
+  color: var(--ink);
   background: var(--shallows);
   border-radius: 6px;
   transform: translateY(-150%);
@@ -150,7 +157,7 @@ a {
 /* Section tones ------------------------------------------------------ */
 
 .tone-home {
-  --tone: var(--riverbed);
+  --tone: var(--ink);
   --tone-soft: var(--water);
 }
 
@@ -169,6 +176,11 @@ a {
   --tone-soft: var(--info-soft);
 }
 
+.tone-research {
+  --tone: var(--research);
+  --tone-soft: var(--research-soft);
+}
+
 /* Header -------------------------------------------------------------- */
 
 .site-header {
@@ -180,7 +192,7 @@ a {
   min-height: var(--header-h);
   padding: 0.5rem var(--gutter);
   color: #fff;
-  background: var(--riverbed);
+  background: var(--frame);
 }
 
 .brand {
@@ -188,6 +200,7 @@ a {
   align-items: center;
   gap: 0.65rem;
   min-width: 0;
+  min-height: 44px;
   color: #fff;
   text-decoration: none;
 }
@@ -232,7 +245,7 @@ a {
   font-size: 1.05rem;
   font-weight: 800;
   color: var(--riverbed);
-  background: var(--shallows);
+  background: #eaf2f0;
 }
 
 .brand-mark.has-logo .brand-logo {
@@ -397,10 +410,15 @@ a {
   display: none;
 }
 
-.hero-river {
-  width: 100%;
+.hero-river-wrap {
+  position: relative;
   height: clamp(4.5rem, 16vw, 9rem);
   margin-top: 1.5rem;
+}
+
+.hero-river {
+  width: 100%;
+  height: 100%;
   overflow: visible;
   animation: river-in 1.6s var(--ease-out) 0.2s both;
 }
@@ -420,6 +438,7 @@ a {
 .hero-current {
   stroke: var(--current);
   stroke-width: 2px;
+  filter: var(--glow);
 }
 
 @keyframes river-in {
@@ -585,7 +604,7 @@ a {
   padding: 0.65rem 0.9rem 0.65rem 2.6rem;
   font: inherit;
   font-size: 1rem;
-  color: var(--riverbed);
+  color: var(--ink);
   background: var(--surface);
   border: 1.5px solid var(--line);
   border-radius: 12px;
@@ -696,8 +715,8 @@ a {
 .gallery-dot {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   background: none;
   border: 0;
@@ -892,7 +911,7 @@ a {
 
 .field-label {
   font-weight: 700;
-  color: var(--riverbed);
+  color: var(--ink);
 }
 
 /* Practical information */
@@ -962,7 +981,7 @@ a.contact-number {
 .site-footer {
   padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
   color: var(--on-dark);
-  background: var(--riverbed);
+  background: var(--frame);
 }
 
 .footer-inner {
@@ -987,6 +1006,8 @@ a.contact-number {
 }
 
 .footer-links a {
+  display: inline-block;
+  padding: 0.6rem 0;
   color: var(--on-dark-link);
   text-underline-offset: 3px;
 }
@@ -1055,6 +1076,668 @@ a.contact-number {
   }
 }
 
+/* Things hidden by script.js stay hidden, whatever their layout. */
+[hidden] {
+  display: none !important;
+}
+
+/* Headings that receive focus after a jump: the jump itself shows where. */
+h1[tabindex="-1"]:focus,
+h2[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Hero shimmer: a soft highlight drifting along the water every few
+   seconds. Only its transform animates, so the compositor runs it and
+   the page is never repainted for it. Off with reduced motion. */
+.hero-shimmer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M-40 132C120 70 270 58 400 104S610 190 780 150S1040 52 1240 96' fill='none' stroke='%23000' stroke-width='22' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M-40 132C120 70 270 58 400 104S610 190 780 150S1040 52 1240 96' fill='none' stroke='%23000' stroke-width='22' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+
+.hero-shimmer span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 26%;
+  background: linear-gradient(90deg, transparent, var(--shimmer) 50%, transparent);
+  transform: translateX(-100%);
+  animation: shimmer 9s ease-in-out 2.4s infinite;
+  will-change: transform;
+}
+
+.hero-shimmer.is-paused span {
+  animation-play-state: paused;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  34%,
+  100% {
+    transform: translateX(390%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-shimmer {
+    display: none;
+  }
+}
+
+/* Site search: one box for spots, events, history and offices. */
+.site-search {
+  max-width: 34rem;
+  margin-top: 1.5rem;
+}
+
+.site-search .search {
+  width: 100%;
+  margin-top: 0;
+}
+
+.search-results {
+  margin-top: 0.5rem;
+  padding: 0.35rem 0;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgb(20 50 59 / 0.12);
+}
+
+.result-group {
+  padding: 0.5rem 1rem;
+}
+
+.result-group + .result-group {
+  border-top: 1px solid var(--line);
+}
+
+.result-heading {
+  position: relative;
+  margin: 0.15rem 0 0.2rem;
+  padding-left: 1.1rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--tone);
+}
+
+.result-heading::before {
+  content: "";
+  position: absolute;
+  top: 0.4em;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+.result-count {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.result-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result-link {
+  display: grid;
+  align-content: center;
+  min-height: 48px;
+  margin: 0 -0.5rem;
+  padding: 0.35rem 0.5rem;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.result-link:hover,
+.result-link:focus-visible {
+  background: var(--tone-soft);
+}
+
+.result-title {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.result-detail {
+  overflow: hidden;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.search-empty {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  color: var(--muted);
+}
+
+/* Links in listings: the spot and history entry names open their pages. */
+.spot-link,
+.timeline-link {
+  /* Inline padding widens the tap area to 44px without moving the text. */
+  padding-block: 0.6rem;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.spot-link:hover,
+.timeline-link:hover {
+  text-decoration-color: var(--tone);
+}
+
+.spot-gallery.is-link {
+  cursor: pointer;
+}
+
+/* Buttons shaped like the directions pill. */
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.45rem 1rem 0.45rem 0.8rem;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--tone);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pill-button:hover {
+  border-color: var(--tone);
+}
+
+.pill-button svg,
+.icon-button svg,
+.back-link svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pill-quiet {
+  color: var(--ink);
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--tone);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  border-color: var(--tone);
+}
+
+/* Events calendar (Figma B1): a month grid, event days filled in rust. */
+.events-layout {
+  display: grid;
+  gap: 2rem;
+}
+
+.calendar {
+  max-width: 22rem;
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.cal-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.cal-grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+}
+
+.cal-grid th {
+  padding: 0.25rem 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.cal-grid abbr {
+  text-decoration: none;
+}
+
+.cal-grid td {
+  height: 46px;
+  padding: 1px 0;
+}
+
+.cal-day {
+  display: grid;
+  place-items: center;
+  width: min(100%, 44px);
+  height: 44px;
+  margin: 0 auto;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  border-radius: 50%;
+}
+
+.cal-day.is-today {
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+
+button.cal-day {
+  padding: 0;
+  font-weight: 800;
+  color: var(--on-tone);
+  background: var(--tone);
+  border: 0;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+
+button.cal-day.is-today {
+  color: var(--on-tone);
+}
+
+button.cal-day[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--shallows), 0 0 0 5px var(--tone);
+}
+
+.cal-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.events-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.5rem;
+  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  background: var(--tone-soft);
+  border-radius: 14px;
+}
+
+.events-filter-text {
+  margin: 0;
+  font-weight: 700;
+}
+
+.add-to-calendar {
+  margin-top: 0.65rem;
+}
+
+.event-empty {
+  color: var(--muted);
+}
+
+/* History and research (Figma flow D): a timeline on the river. */
+.section-intro {
+  max-width: 52ch;
+  margin: -0.75rem 0 1.75rem;
+  color: var(--muted);
+}
+
+.timeline {
+  display: grid;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-entry {
+  --stop-top: 0.45rem;
+}
+
+.timeline-year {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1.25;
+  color: var(--tone);
+}
+
+.timeline-title {
+  margin: 0.15rem 0 0.3rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.timeline-summary {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+.timeline-meta {
+  margin: 0.35rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--tone);
+}
+
+/* Spot pages and history entries */
+.detail-view {
+  max-width: calc(56rem + 2 * var(--gutter));
+  padding: 1rem var(--gutter) 4rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  margin-left: -0.3rem;
+  padding: 0 0.6rem 0 0.3rem;
+  font-weight: 700;
+  color: var(--tone);
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.back-link:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.detail-kicker {
+  margin: 1.25rem 0 0;
+  font-size: 1.375rem;
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--tone);
+}
+
+.detail-title {
+  margin: 0.5rem 0 1.5rem;
+  font-size: clamp(2.25rem, 9vw, 3.75rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--tone);
+}
+
+.detail-gallery {
+  margin-bottom: 1.5rem;
+}
+
+.detail-gallery .gallery-slide,
+.detail-gallery.is-empty {
+  aspect-ratio: 4 / 3;
+}
+
+.detail-text {
+  display: grid;
+  gap: 1rem;
+  max-width: 62ch;
+}
+
+.detail-text p {
+  margin: 0;
+}
+
+.detail-lede {
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+
+.entry-photo {
+  margin: 0 0 1.5rem;
+}
+
+.entry-photo img {
+  width: 100%;
+  border-radius: 14px;
+}
+
+.entry-photo figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.next-link {
+  display: grid;
+  gap: 0.1rem;
+  max-width: 28rem;
+  margin-top: 3rem;
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+}
+
+.next-link:hover {
+  border-color: var(--tone);
+}
+
+.next-label {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--tone);
+}
+
+.next-name {
+  font-weight: 700;
+}
+
+.sources {
+  max-width: 62ch;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--tone);
+}
+
+.sources-title {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--tone);
+}
+
+.source-list {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+}
+
+.source-list li::marker {
+  font-weight: 700;
+  color: var(--tone);
+}
+
+.source-text {
+  margin: 0 0 0.6rem;
+  overflow-wrap: anywhere;
+}
+
+.source-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* "Cite this source": a sheet from the bottom on phones, centred on
+   wider screens. */
+.sheet {
+  width: 100%;
+  max-width: 100%;
+  max-height: 88vh;
+  margin: auto 0 0;
+  padding: 0;
+  color: var(--ink);
+  background: var(--surface);
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -8px 40px rgb(0 0 0 / 0.25);
+}
+
+.sheet[open] {
+  animation: sheet-up 0.32s var(--ease-out);
+}
+
+.sheet::backdrop {
+  background: rgb(8 24 29 / 0.6);
+}
+
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1rem 0.25rem 1.25rem;
+}
+
+.sheet-title {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--tone);
+}
+
+.sheet-close {
+  color: var(--ink);
+}
+
+.sheet-body {
+  padding: 0 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
+}
+
+.sheet-source {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+
+.citation {
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.citation + .citation {
+  margin-top: 1rem;
+}
+
+.citation-style {
+  margin: 0 0 0.4rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--tone);
+}
+
+.citation-text {
+  margin: 0 0 0.75rem;
+  padding: 0.75rem 0.9rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  background: var(--shallows);
+  border-radius: 10px;
+}
+
+/* Offline banner, just above the tab bar on phones. */
+.offline-banner {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 0.5rem);
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 0.7rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fff;
+  background: var(--frame);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+  animation: settle 0.3s var(--ease-out) both;
+}
+
+.offline-icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--on-dark-link);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Spot page transition: the photo grows out of its card. */
+::view-transition-group(spot-photo) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+}
+
 /* Wider screens: the river becomes the section rail ------------------ */
 
 @media (min-width: 45em) {
@@ -1119,7 +1802,8 @@ a.contact-number {
     stroke: var(--current);
     stroke-width: 3;
     stroke-dasharray: 1;
-    stroke-dashoffset: 0.875;
+    stroke-dashoffset: 0.9;
+    filter: var(--glow);
   }
 
   .site-nav ul {
@@ -1188,7 +1872,7 @@ a.contact-number {
     margin-top: 2.25rem;
   }
 
-  .hero-river {
+  .hero-river-wrap {
     margin-top: 2rem;
   }
 
@@ -1293,7 +1977,7 @@ a.contact-number {
 
   .event {
     display: grid;
-    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
     column-gap: 2rem;
     padding: 1.25rem 0;
     border-top: 1px solid var(--line);
@@ -1305,7 +1989,11 @@ a.contact-number {
   }
 
   .event-date {
-    grid-row: span 2;
+    grid-row: 1 / span 3;
+  }
+
+  .event > :not(.event-date) {
+    grid-column: 2;
   }
 
   .info-grid {
@@ -1347,6 +2035,155 @@ a.contact-number {
 
   .info-block.contacts {
     grid-column: auto;
+  }
+}
+
+/* Wider screens: new parts ------------------------------------------- */
+
+@media (min-width: 45em) {
+  .events-layout {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .calendar {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+
+  /* The timeline gets its own river: years on the left bank, entries on
+     the right. */
+  .timeline {
+    position: relative;
+    gap: 0;
+  }
+
+  .timeline::before,
+  .timeline::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(9rem + 1.25rem - 11px);
+    width: 22px;
+    pointer-events: none;
+  }
+
+  .timeline::before {
+    background: var(--water);
+    -webkit-mask: var(--wave-water) top center / 22px 120px repeat-y,
+      linear-gradient(transparent, #000 1.5rem, #000 calc(100% - 3rem), transparent);
+    mask: var(--wave-water) top center / 22px 120px repeat-y,
+      linear-gradient(transparent, #000 1.5rem, #000 calc(100% - 3rem), transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  .timeline::after {
+    background: var(--current);
+    -webkit-mask: var(--wave-current) top center / 22px 120px repeat-y,
+      linear-gradient(transparent, #000 1.5rem, #000 calc(100% - 3rem), transparent);
+    mask: var(--wave-current) top center / 22px 120px repeat-y,
+      linear-gradient(transparent, #000 1.5rem, #000 calc(100% - 3rem), transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  .timeline-entry {
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    column-gap: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .timeline-entry::after {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    left: calc(9rem + 1.25rem - 10px);
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--tone);
+    border-radius: 50%;
+    background: var(--shallows);
+  }
+
+  .timeline-year {
+    font-size: 1.75rem;
+    text-align: right;
+  }
+
+  .timeline-title {
+    margin-top: 0.3rem;
+  }
+
+  .detail-view {
+    padding-top: 2rem;
+  }
+
+  .detail-gallery .gallery-slide {
+    aspect-ratio: 4 / 3;
+  }
+
+  .detail-gallery .gallery-slide:first-child,
+  .detail-gallery .gallery-slide:nth-child(even):last-child,
+  .detail-gallery.is-empty {
+    aspect-ratio: 16 / 9;
+  }
+
+  .sheet {
+    width: min(100% - 2rem, 36rem);
+    margin: auto;
+    border-radius: 20px;
+  }
+
+  .sheet-body {
+    padding-bottom: 1.5rem;
+  }
+
+  .offline-banner {
+    left: calc(var(--rail-w) + 1rem);
+    right: auto;
+    bottom: 1rem;
+    margin: 0;
+  }
+}
+
+/* Night: the riverbed becomes the page, and the river glows ----------- */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --frame: #0b1d22;
+    --ink: #e8f1ef;
+    --shallows: #14323b;
+    --surface: #1b3e48;
+    --muted: #a9c3c7;
+    --line: #305a65;
+    --water: #24525e;
+    --current: #7cc6dc;
+    --on-tone: #0f272e;
+    --shimmer: rgb(214 243 250 / 0.5);
+    --glow: drop-shadow(0 0 4px rgb(124 198 220 / 0.7));
+
+    --spots: #74d1ab;
+    --spots-soft: #1e4a40;
+    --events: #f2a37e;
+    --events-soft: #4b3027;
+    --info: #a9c1ec;
+    --info-soft: #273e5c;
+    --research: #c9b0ee;
+    --research-soft: #3b3054;
+  }
+
+  .search-results {
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+  }
+
+  .gallery-slide img,
+  .entry-photo img {
+    filter: brightness(0.92);
   }
 }
 
