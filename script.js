@@ -641,6 +641,217 @@ function renderAttractions(query = "") {
 }
 
 // =====================================================================
+// MAP OF THE SPOTS: Leaflet with OpenStreetMap, or, with no connection,
+// the spots listed by barangay
+// =====================================================================
+
+// Leaflet loads from unpkg only when the map scrolls into view. The
+// integrity hashes make the browser refuse any copy that has been altered.
+const LEAFLET = {
+  css: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+  cssHash: "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=",
+  js: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+  jsHash: "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+};
+const LEAFLET_TIMEOUT_MS = 10000;
+
+const PIN_SVG =
+  '<svg viewBox="0 0 32 40" aria-hidden="true" focusable="false">' +
+  '<path class="spot-pin-body" d="M16 38S3 24.6 3 14.5a13 13 0 0 1 26 0C29 24.6 16 38 16 38z"/>' +
+  '<circle class="spot-pin-dot" cx="16" cy="14.5" r="5"/></svg>';
+
+let leafletLoading = null;
+
+function loadLeaflet() {
+  if (window.L) return Promise.resolve(window.L);
+  if (leafletLoading) return leafletLoading;
+
+  leafletLoading = new Promise((resolve, reject) => {
+    if (!document.querySelector("link[data-leaflet]")) {
+      const css = el("link");
+      css.rel = "stylesheet";
+      css.href = LEAFLET.css;
+      css.integrity = LEAFLET.cssHash;
+      css.crossOrigin = "anonymous";
+      css.dataset.leaflet = "";
+      // Before style.css, so the site's own map styles win.
+      document.head.insertBefore(css, document.querySelector('link[rel="stylesheet"]'));
+    }
+    const script = el("script");
+    const fail = (reason) => {
+      window.clearTimeout(timer);
+      script.remove();
+      leafletLoading = null;
+      reject(new Error(reason));
+    };
+    const timer = window.setTimeout(() => fail("Leaflet took too long to load"), LEAFLET_TIMEOUT_MS);
+    script.src = LEAFLET.js;
+    script.integrity = LEAFLET.jsHash;
+    script.crossOrigin = "anonymous";
+    script.onload = () => {
+      window.clearTimeout(timer);
+      if (window.L) resolve(window.L);
+      else fail("Leaflet loaded but did not start");
+    };
+    script.onerror = () => fail("Leaflet could not be downloaded");
+    document.head.appendChild(script);
+  });
+  return leafletLoading;
+}
+
+// Spots that have map coordinates, with their place in the list.
+const pinnedSpots = () => siteData.attractions
+  .map((item, index) => ({ item, index, place: spotLocation(item) }))
+  .filter(({ place }) => place);
+
+const NO_BARANGAY = "Barangay not listed";
+
+// Every spot, grouped by barangay in alphabetical order, spots without a
+// barangay last.
+function spotsByBarangay() {
+  const groups = new Map();
+  siteData.attractions.forEach((item, index) => {
+    const barangay = textOf(item.barangay) || NO_BARANGAY;
+    if (!groups.has(barangay)) groups.set(barangay, []);
+    groups.get(barangay).push({ item, index });
+  });
+  const byName = (a, b) => a.localeCompare(b, "en", { sensitivity: "base" });
+  return Array.from(groups.entries())
+    .sort(([a], [b]) => (a === NO_BARANGAY) - (b === NO_BARANGAY) || byName(a, b))
+    .map(([barangay, spots]) => ({ barangay, spots: spots.sort((a, b) => byName(a.item.name, b.item.name)) }));
+}
+
+function buildBarangayList(message) {
+  const wrap = el("div", "map-fallback");
+  wrap.appendChild(el("p", "map-note", message));
+  spotsByBarangay().forEach(({ barangay, spots }) => {
+    const group = el("div", "barangay-group");
+    group.appendChild(el("h4", "barangay-name", barangay));
+    const list = el("ul", "barangay-spots");
+    spots.forEach(({ item, index }) => {
+      const entry = el("li");
+      entry.appendChild(link(spotHref(index), "", item.name));
+      const category = textOf(item.category);
+      if (category) entry.appendChild(el("span", "barangay-spot-category", category));
+      list.appendChild(entry);
+    });
+    group.appendChild(list);
+    wrap.appendChild(group);
+  });
+  return wrap;
+}
+
+const spotMap = { area: null, map: null, observer: null, resize: null };
+
+function clearSpotMap() {
+  if (spotMap.observer) spotMap.observer.disconnect();
+  if (spotMap.resize) spotMap.resize.disconnect();
+  if (spotMap.map) spotMap.map.remove();
+  spotMap.observer = spotMap.resize = spotMap.map = null;
+}
+
+function showSpotList(message) {
+  clearSpotMap();
+  spotMap.area.replaceChildren(buildBarangayList(message));
+}
+
+// Pins in the Spots colour; tapping one, or pressing Enter on it, opens
+// the spot's page. The first view fits every pin.
+function drawSpotMap(L, box, pins) {
+  const reduce = prefersReducedMotion();
+  const map = L.map(box, {
+    scrollWheelZoom: false,
+    zoomAnimation: !reduce,
+    fadeAnimation: !reduce,
+    markerZoomAnimation: !reduce
+  });
+  spotMap.map = map;
+  map.attributionControl.setPrefix(false);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
+  }).addTo(map);
+
+  // The view comes first: Leaflet only puts markers on a map that has one.
+  if (pins.length === 1) {
+    map.setView([pins[0].place.lat, pins[0].place.lng], 15);
+  } else {
+    map.fitBounds(L.latLngBounds(pins.map(({ place }) => [place.lat, place.lng])), { padding: [36, 36], maxZoom: 16 });
+  }
+
+  const icon = L.divIcon({ className: "spot-pin", html: PIN_SVG, iconSize: [32, 40], iconAnchor: [16, 38] });
+  pins.forEach(({ item, index, place }) => {
+    const marker = L.marker([place.lat, place.lng], { icon, title: item.name, keyboard: true, riseOnHover: true });
+    marker.on("click", () => { window.location.hash = spotHref(index); });
+    marker.addTo(map);
+    const pin = marker.getElement();
+    if (pin) {
+      pin.setAttribute("role", "link");
+      pin.setAttribute("aria-label", `${item.name}: open the spot's page`);
+      // Leaflet lets a pin take focus but does nothing on Enter.
+      pin.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          window.location.hash = spotHref(index);
+        }
+      });
+    }
+  });
+
+  spotMap.resize = new ResizeObserver(() => map.invalidateSize());
+  spotMap.resize.observe(box);
+}
+
+function renderSpotMap() {
+  if (!spotMap.area) return;
+  clearSpotMap();
+
+  if (!navigator.onLine) {
+    showSpotList("You're offline, so the map can't load. Here are the spots by barangay.");
+    return;
+  }
+  const pins = pinnedSpots();
+  if (!pins.length) {
+    spotMap.area.replaceChildren(el("p", "map-note", "The map will show the spots once their map coordinates are added."));
+    return;
+  }
+
+  const box = el("div", "spot-map");
+  box.setAttribute("role", "region");
+  box.setAttribute("aria-label", "Map of the tourist spots. Each pin opens a spot's page.");
+  const loading = el("p", "map-loading", "Loading the map…");
+  box.appendChild(loading);
+  spotMap.area.replaceChildren(box);
+
+  // Load Leaflet and the map tiles only once the map is about to be seen,
+  // and only then measure it, so the pins fit the real size.
+  spotMap.observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    spotMap.observer.disconnect();
+    spotMap.observer = null;
+    loadLeaflet()
+      .then((L) => {
+        if (!box.isConnected) return;
+        loading.remove();
+        drawSpotMap(L, box, pins);
+      })
+      .catch((error) => {
+        console.warn(`The spot map could not load (${error.message}); showing the list instead.`);
+        if (box.isConnected) showSpotList("The map couldn't load. Here are the spots by barangay.");
+      });
+  }, { rootMargin: "300px 0px" });
+  spotMap.observer.observe(box);
+}
+
+function setupSpotMap() {
+  spotMap.area = $("spot-map-area");
+  if (!spotMap.area) return;
+  renderSpotMap();
+  window.addEventListener("online", renderSpotMap);
+  window.addEventListener("offline", renderSpotMap);
+}
+
+// =====================================================================
 // EVENTS: calendar, list and "Add to calendar"
 // =====================================================================
 
@@ -2194,6 +2405,7 @@ async function start() {
   // worker answers from the phone straight away.
   await loadSiteData();
   renderAttractions();
+  setupSpotMap();
   setupCalendar();
   renderEvents();
   renderResearch();

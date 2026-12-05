@@ -2,7 +2,7 @@
 // Bump CACHE_NAME whenever you change a cached file so visitors get the new version.
 // When style.css or script.js change, also bump their ?v= here and in index.html,
 // so an older service worker cannot answer with its stale copy.
-const CACHE_NAME = "malinao-tourism-v13";
+const CACHE_NAME = "malinao-tourism-v14";
 
 // Spot photos live in their own cache so version bumps don't throw them
 // away. The page sends the current photo list; anything not on it is removed.
@@ -11,8 +11,8 @@ const PHOTO_CACHE = "malinao-photos";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./style.css?v=13",
-  "./script.js?v=13",
+  "./style.css?v=14",
+  "./script.js?v=14",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png"

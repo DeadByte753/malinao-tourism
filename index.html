@@ -11,8 +11,8 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="style.css?v=13">
-  <script src="script.js?v=13" defer></script>
+  <link rel="stylesheet" href="style.css?v=14">
+  <script src="script.js?v=14" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -139,6 +139,10 @@
               <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
               <input id="spot-search" class="search-input" type="search" placeholder="Search spots" autocomplete="off">
             </div>
+          </div>
+          <div class="spot-map-block">
+            <h3 class="map-heading">Map of the spots</h3>
+            <div id="spot-map-area"></div>
           </div>
           <p id="attractions-status" class="list-status" role="status" aria-live="polite"></p>
           <div id="attractions-list" class="spot-list"></div>

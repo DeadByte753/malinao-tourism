@@ -699,6 +699,130 @@ a {
   color: var(--muted);
 }
 
+/* Map of the spots */
+.spot-map-block {
+  margin: 1.25rem 0 2.25rem;
+}
+
+.map-heading {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--tone);
+}
+
+.spot-map {
+  position: relative;
+  z-index: 0;               /* keeps Leaflet's layers under the site's bars */
+  height: clamp(18rem, 55vh, 28rem);
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--tone-soft);
+  font: inherit;
+}
+
+.map-loading {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  font-weight: 700;
+  color: var(--tone);
+}
+
+.map-note {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* The pin: a drop in the Spots colour with a ring like the river's stops. */
+.spot-pin {
+  background: none;
+  border: 0;
+}
+
+.spot-pin svg {
+  display: block;
+  width: 32px;
+  height: 40px;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35));
+}
+
+.spot-pin-body {
+  fill: var(--spots);
+  stroke: #ffffff;
+  stroke-width: 2.5;
+}
+
+.spot-pin-dot {
+  fill: #ffffff;
+}
+
+.spot-pin:hover .spot-pin-body {
+  stroke-width: 3.5;
+}
+
+.spot-pin:focus-visible {
+  outline: 3px solid var(--spots);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.spot-map .leaflet-control-attribution {
+  font-size: 0.75rem;
+}
+
+.spot-map .leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+}
+
+/* No connection: the spots by barangay. */
+.map-fallback {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1rem 1.25rem 1.25rem;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.barangay-name {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tone);
+}
+
+.barangay-spots {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barangay-spots li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.6rem;
+}
+
+.barangay-spots a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--link);
+}
+
+.barangay-spot-category {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
 /* Tourist spots */
 .spot-list {
   display: grid;
@@ -2396,6 +2520,19 @@ button.cal-day[aria-pressed="true"] {
 /* Night: a dark page, a softer masthead, and the river glows -------- */
 
 @media (prefers-color-scheme: dark) {
+  /* OpenStreetMap only comes light: dim it so it doesn't glare. */
+  .spot-map .leaflet-tile-pane {
+    filter: brightness(0.8) contrast(1.05);
+  }
+
+  .spot-pin-body {
+    stroke: #1f2326;
+  }
+
+  .spot-pin-dot {
+    fill: #1f2326;
+  }
+
   :root {
     --masthead: #e8e000;
     --footer: #1b1d1f;

@@ -1,0 +1,11 @@
+{
+  "name": "malinao-tourism",
+  "private": true,
+  "description": "Tools for the Malinao tourism guide. The site itself needs no build step.",
+  "scripts": {
+    "photos": "node tools/make-spot-photos.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}
