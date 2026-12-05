@@ -458,6 +458,25 @@ function setupSectionNav() {
   update();
 }
 
+// Phones: pulse a section's dot once, the first time its heading scrolls
+// into view. Nothing happens with reduced motion on or on wider screens,
+// where the dots live in the rail instead.
+function setupArrivalPulse() {
+  if (!("IntersectionObserver" in window)) return;
+  const phone = window.matchMedia("(max-width: 44.99em)");
+  const headings = document.querySelectorAll(".river-course .section-title");
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      if (phone.matches && !prefersReducedMotion()) entry.target.classList.add("is-arrived");
+    });
+  }, { rootMargin: "0px 0px -20% 0px" });
+
+  headings.forEach((heading) => observer.observe(heading));
+}
+
 // =====================================================================
 // SPLASH (installed app only): the woven nigo, Malinao's winnowing basket
 // =====================================================================
@@ -581,6 +600,7 @@ renderLastUpdated();
 setupLogos();
 setupSearch();
 setupSectionNav();
+setupArrivalPulse();
 
 // Register the service worker for offline use (requires HTTPS or localhost),
 // then ask it to save every spot photo so the gallery works offline too.

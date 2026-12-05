@@ -505,6 +505,43 @@ a {
   box-shadow: 0 0 0 4px var(--shallows);
 }
 
+/* Arrival pulse (phones): when a heading first scrolls into view, a ring
+   ripples out from its dot once, like a stone dropped in the river.
+   script.js adds .is-arrived; it never does with reduced motion on. */
+.section-title::after {
+  content: "";
+  position: absolute;
+  top: calc(0.55em - 10px);
+  left: calc(var(--spine-x) - var(--course-pad) - 10px);
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--tone);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.section-title.is-arrived::after {
+  animation: dot-pulse 0.9s var(--ease-out) 1;
+}
+
+@keyframes dot-pulse {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-title.is-arrived::after {
+    animation: none;
+  }
+}
+
 /* Listing stop: a ring on the river beside each spot, event and info block. */
 .stop {
   position: relative;
@@ -1122,6 +1159,7 @@ a.contact-number {
   .river-course::before,
   .river-course::after,
   .section-title::before,
+  .section-title::after,
   .stop::before {
     display: none;
   }
