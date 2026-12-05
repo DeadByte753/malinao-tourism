@@ -16,6 +16,16 @@
 // saved on visitors' phones for offline use. With no photos, the spot
 // shows a placeholder box.
 //
+// Map location: give each spot its "location", the latitude and longitude
+// of the spot itself (the trailhead for falls and hills), for example:
+//   location: { lat: 11.6427, lng: 122.3087 },
+// In Google Maps, press and hold the exact spot; the two numbers show at
+// the top. Take them from the Tourism Office or from a visit, never a
+// guess: they send visitors there. With a location, "How to get there"
+// offers turn-by-turn directions in Google Maps from where the visitor
+// is, and the distance from their phone's GPS. Without one, only the
+// written directions show.
+//
 // Events: write dates as YYYY-MM-DD, for example "2027-01-16". A festival
 // over several days also gets an "endDate". Times are optional, written
 // as 24-hour Philippine time ("08:00", "17:30"). An event without a date
@@ -36,19 +46,22 @@ const siteData = {
       name: "Attraction 1 - replace with real name",
       description: "Description 1 - replace with real description.",
       photos: [],
-      howToGetThere: "How to get there 1 - replace with real directions."
+      howToGetThere: "How to get there 1 - replace with real directions.",
+      location: null    // { lat: ..., lng: ... } - see Map location above
     },
     {
       name: "Attraction 2 - replace with real name",
       description: "Description 2 - replace with real description.",
       photos: [],
-      howToGetThere: "How to get there 2 - replace with real directions."
+      howToGetThere: "How to get there 2 - replace with real directions.",
+      location: null    // { lat: ..., lng: ... } - see Map location above
     },
     {
       name: "Attraction 3 - replace with real name",
       description: "Description 3 - replace with real description.",
       photos: [],
-      howToGetThere: "How to get there 3 - replace with real directions."
+      howToGetThere: "How to get there 3 - replace with real directions.",
+      location: null    // { lat: ..., lng: ... } - see Map location above
     }
   ],
   events: [
@@ -155,6 +168,8 @@ const PHONE_PATTERN = /^\+?[\d\s()-]{7,}$/;
 const ICONS = {
   chevron: '<path d="m9 6 6 6-6 6"/>',
   back: '<path d="m15 6-6 6 6 6"/>',
+  pin: '<path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/>',
+  locate: '<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/>',
   route:
     '<circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/>' +
     '<path class="route-path" d="M6.8 16.6C9 14 9.5 12 12 12s3-2 5.2-4.6"/>',
@@ -360,7 +375,110 @@ function buildDirections(item, open) {
   summary.appendChild(icon("chevron", "chevron-icon"));
   directions.appendChild(summary);
   directions.appendChild(el("p", "directions-body", item.howToGetThere));
+  const place = spotLocation(item);
+  if (place) directions.appendChild(buildMapTools(item, place));
   return directions;
+}
+
+// A spot's map location, or null when it has none or the numbers are not
+// a real latitude and longitude.
+function spotLocation(item) {
+  const place = item.location;
+  if (!place) return null;
+  const lat = Number(place.lat);
+  const lng = Number(place.lng);
+  const valid = Number.isFinite(lat) && Number.isFinite(lng) &&
+    Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0);
+  return valid ? { lat, lng } : null;
+}
+
+// Google Maps starts the route from the visitor's own position: the
+// link carries only the spot's location, never the visitor's.
+function mapsDirectionsUrl(place) {
+  const params = new URLSearchParams({ api: "1", destination: `${place.lat},${place.lng}` });
+  return `https://www.google.com/maps/dir/?${params}`;
+}
+
+const EARTH_RADIUS_KM = 6371;
+const toRadians = (degrees) => (degrees * Math.PI) / 180;
+
+// Straight-line distance in kilometres between two points.
+function distanceKm(from, to) {
+  const dLat = toRadians(to.lat - from.lat);
+  const dLng = toRadians(to.lng - from.lng);
+  const a = Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRadians(from.lat)) * Math.cos(toRadians(to.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(a));
+}
+
+const COMPASS = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"];
+
+// Which way the spot lies from the visitor, as one of eight compass points.
+function compassDirection(from, to) {
+  const y = Math.sin(toRadians(to.lng - from.lng)) * Math.cos(toRadians(to.lat));
+  const x = Math.cos(toRadians(from.lat)) * Math.sin(toRadians(to.lat)) -
+    Math.sin(toRadians(from.lat)) * Math.cos(toRadians(to.lat)) * Math.cos(toRadians(to.lng - from.lng));
+  const bearing = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  return COMPASS[Math.round(bearing / 45) % 8];
+}
+
+function distanceText(km) {
+  if (km < 1) return `about ${Math.round(km * 1000 / 10) * 10} m`;
+  return `about ${km < 10 ? km.toFixed(1) : Math.round(km)} km`;
+}
+
+const LOCATE_ERRORS = {
+  1: "Location is off for this site. Allow it in your browser's settings, or use Google Maps.",
+  2: "Your phone couldn't find where you are. Try again outside, or use Google Maps.",
+  3: "Finding you took too long. Try again, or use Google Maps."
+};
+
+// "Open in Google Maps" and "How far is it from me?". The visitor's
+// position is used once, on this phone, and is not stored or sent.
+function buildMapTools(item, place) {
+  const tools = el("div", "map-tools");
+
+  const maps = link(mapsDirectionsUrl(place), "pill-button map-open");
+  maps.target = "_blank";
+  maps.rel = "noopener noreferrer";
+  maps.appendChild(icon("pin"));
+  maps.appendChild(el("span", "", "Open in Google Maps"));
+  maps.appendChild(el("span", "visually-hidden", ` for directions to ${item.name} (opens in a new tab)`));
+  tools.appendChild(maps);
+
+  const status = el("p", "map-distance");
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+
+  if ("geolocation" in navigator) {
+    const locate = el("button", "pill-button pill-quiet map-locate");
+    locate.type = "button";
+    locate.appendChild(icon("locate"));
+    locate.appendChild(el("span", "", "How far is it from me?"));
+    locate.addEventListener("click", () => {
+      locate.disabled = true;
+      status.textContent = "Finding where you are…";
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          locate.disabled = false;
+          const here = { lat: position.coords.latitude, lng: position.coords.longitude };
+          const km = distanceKm(here, place);
+          status.textContent = km < 0.05
+            ? "You're there."
+            : `${item.name} is ${distanceText(km)} ${compassDirection(here, place)} of you, in a straight line. The road is longer.`;
+        },
+        (error) => {
+          locate.disabled = false;
+          status.textContent = LOCATE_ERRORS[error.code] || LOCATE_ERRORS[2];
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
+      );
+    });
+    tools.appendChild(locate);
+  }
+
+  tools.appendChild(status);
+  return tools;
 }
 
 const spotHref = (index) => `#spot/${index + 1}`;
