@@ -757,18 +757,41 @@ a {
 
 .gallery-slide {
   flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+/* The photo itself, cropped to the gallery shape; its credit sits below. */
+.gallery-frame {
   overflow: hidden;
   aspect-ratio: 16 / 10;
   border-radius: 14px;
   background: var(--tone-soft);
-  scroll-snap-align: start;
+}
+
+.gallery-frame picture {
+  display: block;
+  height: 100%;
+}
+
+.gallery-frame .photo-placeholder {
+  height: 100%;
+}
+
+.photo-credit {
+  margin: 0.35rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 .has-many .gallery-slide {
   flex-basis: 88%;
 }
 
-.gallery-slide img {
+.gallery-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1638,7 +1661,7 @@ button.cal-day[aria-pressed="true"] {
   margin-bottom: 1.5rem;
 }
 
-.detail-gallery .gallery-slide,
+.detail-gallery .gallery-frame,
 .detail-gallery.is-empty {
   aspect-ratio: 4 / 3;
 }
@@ -1791,15 +1814,6 @@ button.cal-day[aria-pressed="true"] {
 
 .detail-section .source-list {
   gap: 1rem;
-}
-
-.photo-credits {
-  display: grid;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--muted);
 }
 
 /* "Cite this source": a sheet from the bottom on phones, centred on
@@ -2156,13 +2170,17 @@ button.cal-day[aria-pressed="true"] {
     scroll-snap-type: none;
   }
 
-  .gallery-slide {
+  .gallery-frame {
     aspect-ratio: 4 / 3;
   }
 
   .gallery-slide:first-child,
   .gallery-slide:nth-child(even):last-child {
     grid-column: 1 / -1;
+  }
+
+  .gallery-slide:first-child .gallery-frame,
+  .gallery-slide:nth-child(even):last-child .gallery-frame {
     aspect-ratio: 16 / 10;
   }
 
@@ -2347,12 +2365,12 @@ button.cal-day[aria-pressed="true"] {
     gap: 1rem;
   }
 
-  .detail-gallery .gallery-slide {
+  .detail-gallery .gallery-frame {
     aspect-ratio: 4 / 3;
   }
 
-  .detail-gallery .gallery-slide:first-child,
-  .detail-gallery .gallery-slide:nth-child(even):last-child,
+  .detail-gallery .gallery-slide:first-child .gallery-frame,
+  .detail-gallery .gallery-slide:nth-child(even):last-child .gallery-frame,
   .detail-gallery.is-empty {
     aspect-ratio: 16 / 9;
   }
@@ -2415,7 +2433,7 @@ button.cal-day[aria-pressed="true"] {
     box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
   }
 
-  .gallery-slide img,
+  .gallery-frame img,
   .entry-photo img {
     filter: brightness(0.92);
   }

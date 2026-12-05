@@ -2,7 +2,7 @@
 // Bump CACHE_NAME whenever you change a cached file so visitors get the new version.
 // When style.css or script.js change, also bump their ?v= here and in index.html,
 // so an older service worker cannot answer with its stale copy.
-const CACHE_NAME = "malinao-tourism-v12";
+const CACHE_NAME = "malinao-tourism-v13";
 
 // Spot photos live in their own cache so version bumps don't throw them
 // away. The page sends the current photo list; anything not on it is removed.
@@ -11,8 +11,8 @@ const PHOTO_CACHE = "malinao-photos";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./style.css?v=12",
-  "./script.js?v=12",
+  "./style.css?v=13",
+  "./script.js?v=13",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
@@ -100,16 +100,20 @@ function isPhoto(url) {
 }
 
 // The page lists every spot photo after it loads: save the new ones,
-// drop the ones no longer listed.
+// drop the ones no longer listed. Photos are also saved as they are
+// viewed, by the fetch handler below.
 self.addEventListener("message", (event) => {
   const data = event.data || {};
   if (data.type !== "cache-photos" || !Array.isArray(data.urls)) return;
 
-  const urls = data.urls
+  const ownPhotos = (list) => list
     .map((url) => new URL(url, self.location.href))
     .filter((url) => url.origin === self.location.origin && isPhoto(url))
     .map((url) => url.href);
-  const wanted = new Set(urls);
+  // "urls" are fetched now; "keep" (every size still listed) is spared
+  // from the clean-up.
+  const urls = ownPhotos(data.urls);
+  const wanted = new Set([...urls, ...ownPhotos(Array.isArray(data.keep) ? data.keep : [])]);
 
   event.waitUntil(
     caches.open(PHOTO_CACHE).then(async (cache) => {

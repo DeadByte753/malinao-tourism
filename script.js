@@ -349,8 +349,41 @@ function spotPhotos(item) {
   return photos;
 }
 
+// Below this width the gallery is a one-photo-at-a-time swipe; matches the
+// 45em breakpoint in style.css.
+const PHONE_SCREEN = "(max-width: 44.99em)";
+
+// How wide a photo shows on wider screens: the first photo, and an
+// unpaired last one, run the full width; the rest sit in pairs.
+function photoWidthOnPage(index, count) {
+  const fullWidth = index === 0 || (index === count - 1 && index % 2 === 1);
+  return fullWidth ? "min(56rem, 100vw)" : "min(28rem, 50vw)";
+}
+
+// A photo with an 800 px copy ("small") and a 1600 px one ("src").
+// Phones always get the small copy, whatever their screen density;
+// wider screens pick the one that fits the space the photo fills.
+function buildPicture(photo, sizes) {
+  const picture = el("picture");
+  const img = el("img");
+  const small = textOf(photo.small);
+  if (small) {
+    const phone = el("source");
+    phone.media = PHONE_SCREEN;
+    phone.srcset = small;
+    phone.type = "image/webp";
+    picture.appendChild(phone);
+    img.srcset = `${small} 800w, ${photo.src} 1600w`;
+    img.sizes = sizes;
+  }
+  img.src = photo.src;
+  picture.appendChild(img);
+  return picture;
+}
+
 // Phones: swipe sideways through the photos, with dots to jump between
-// them. Wider screens: CSS lays the same list out as a grid.
+// them. Wider screens: CSS lays the same list out as a grid. Each photo's
+// credit sits under it.
 function buildGallery(item, { eager = false } = {}) {
   const photos = spotPhotos(item);
   const figure = el("figure", "spot-gallery");
@@ -366,13 +399,21 @@ function buildGallery(item, { eager = false } = {}) {
 
   photos.forEach((photo, index) => {
     const slide = el("li", "gallery-slide");
-    const img = el("img");
-    img.src = photo.src;
+    const frame = el("div", "gallery-frame");
+    const picture = buildPicture(photo, photoWidthOnPage(index, photos.length));
+    const img = picture.querySelector("img");
     img.alt = photo.alt || `${item.name}, photo ${index + 1}`;
     img.loading = eager && index === 0 ? "eager" : "lazy";
     img.decoding = "async";
-    img.addEventListener("error", () => img.replaceWith(photoPlaceholder()), { once: true });
-    slide.appendChild(img);
+    img.addEventListener("error", () => picture.replaceWith(photoPlaceholder()), { once: true });
+    frame.appendChild(picture);
+    slide.appendChild(frame);
+    const credit = textOf(photo.credit);
+    if (credit) {
+      slide.appendChild(el("p", "photo-credit", credit));
+    } else {
+      console.warn(`${item.name}, photo ${index + 1} has no credit. Add one in data/spots.json and images/CREDITS.md.`);
+    }
     track.appendChild(slide);
   });
   figure.appendChild(track);
@@ -1228,21 +1269,6 @@ function buildSpotSources(item) {
   return detailSection("spot-sources-title", "Sources", list);
 }
 
-// Credits follow the photos' order on the page.
-function buildPhotoCredits(item) {
-  const photos = spotPhotos(item);
-  const credited = photos
-    .map((photo, index) => ({ credit: textOf(photo.credit), number: index + 1 }))
-    .filter(({ credit }) => credit);
-  if (!credited.length) return null;
-
-  const list = el("ul", "photo-credits");
-  credited.forEach(({ credit, number }) => {
-    list.appendChild(el("li", "", photos.length > 1 ? `Photo ${number}: ${credit}` : credit));
-  });
-  return detailSection("spot-credits-title", photos.length > 1 ? "Photo credits" : "Photo credit", list);
-}
-
 function buildSpotPage(item, index) {
   const nodes = [backLink("#attractions", "All tourist spots")];
   const title = el("h1", "detail-title", item.name);
@@ -1255,7 +1281,7 @@ function buildSpotPage(item, index) {
   text.appendChild(el("p", "detail-lede", item.description));
   text.appendChild(buildDirections(item, true));
   nodes.push(text);
-  [buildSpotFacts(item), buildSpotSources(item), buildPhotoCredits(item)]
+  [buildSpotFacts(item), buildSpotSources(item)]
     .filter(Boolean)
     .forEach((section) => nodes.push(section));
 
@@ -1348,11 +1374,11 @@ function parseRoute(hash) {
 // The photo that grows into the spot page, or shrinks back into its card.
 function cardPhoto(index) {
   const card = document.querySelector(`#attractions-list .spot[data-index="${index}"]`);
-  return card && card.querySelector(".gallery-slide, .spot-gallery.is-empty");
+  return card && card.querySelector(".gallery-frame, .spot-gallery.is-empty");
 }
 
 function detailPhoto() {
-  return document.querySelector("#detail-view .gallery-slide, #detail-view .spot-gallery.is-empty");
+  return document.querySelector("#detail-view .gallery-frame, #detail-view .spot-gallery.is-empty");
 }
 
 function nameFor(node, name) {
@@ -2141,13 +2167,24 @@ function cachePhotos() {
   if (!("serviceWorker" in navigator)) return;
   const saveData = navigator.connection && navigator.connection.saveData;
   if (saveData) return;
+  // Save the size this screen shows (the small copy on phones); keep
+  // every size that is still listed, in case the screen is turned or
+  // resized and the other one was loaded.
+  const onPhone = window.matchMedia(PHONE_SCREEN).matches;
+  const spotFiles = siteData.attractions.flatMap(spotPhotos);
+  const historyFiles = researchEntries().map((entry) => entry.photo && entry.photo.src).filter(Boolean);
+  const absolute = (src) => new URL(src, window.location.href).href;
   const urls = [
-    ...siteData.attractions.flatMap(spotPhotos).map((photo) => photo.src),
-    ...researchEntries().map((entry) => entry.photo && entry.photo.src).filter(Boolean)
-  ].map((src) => new URL(src, window.location.href).href);
+    ...spotFiles.map((photo) => (onPhone && textOf(photo.small)) || photo.src),
+    ...historyFiles
+  ].map(absolute);
+  const keep = [
+    ...spotFiles.flatMap((photo) => [photo.src, textOf(photo.small)]).filter(Boolean),
+    ...historyFiles
+  ].map(absolute);
 
   navigator.serviceWorker.ready.then((registration) => {
-    if (registration.active) registration.active.postMessage({ type: "cache-photos", urls });
+    if (registration.active) registration.active.postMessage({ type: "cache-photos", urls, keep });
   });
 }
 
