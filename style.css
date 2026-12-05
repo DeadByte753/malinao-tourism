@@ -1699,14 +1699,16 @@ button.cal-day[aria-pressed="true"] {
   font-weight: 700;
 }
 
-.sources {
+.sources,
+.detail-section {
   max-width: 62ch;
   margin-top: 2.5rem;
   padding-top: 1.25rem;
   border-top: 3px solid var(--tone);
 }
 
-.sources-title {
+.sources-title,
+.detail-section-title {
   margin: 0 0 1rem;
   font-size: 1.25rem;
   font-weight: 700;
@@ -1734,6 +1736,70 @@ button.cal-day[aria-pressed="true"] {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+/* A spot's details: the label above its answer on phones, beside it on
+   wider screens. */
+.spot-facts {
+  margin: 0;
+}
+
+.spot-fact {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.spot-fact:first-child {
+  padding-top: 0;
+}
+
+.spot-fact dt {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.spot-fact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.spot-contact {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.spot-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
+  color: var(--link);
+}
+
+.source-checked {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.detail-section .source-text {
+  margin: 0;
+}
+
+.detail-section .source-list {
+  gap: 1rem;
+}
+
+.photo-credits {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
 }
 
 /* "Cite this source": a sheet from the bottom on phones, centred on
@@ -2274,6 +2340,11 @@ button.cal-day[aria-pressed="true"] {
 
   .detail-view {
     padding-top: 2rem;
+  }
+
+  .spot-fact {
+    grid-template-columns: 11rem 1fr;
+    gap: 1rem;
   }
 
   .detail-gallery .gallery-slide {

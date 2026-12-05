@@ -2,40 +2,14 @@
 
 // =====================================================================
 // SITE CONTENT
-// All content lives here. Replace each placeholder with real, verified
-// details from the Municipality. Do not publish unverified information.
+// Tourist spots, events and history entries live in data/spots.json,
+// data/events.json and data/history.json, so they can be updated without
+// touching this code. data/README.md explains every field.
 //
-// Photos: put image files in the images/ folder and list them in each
-// spot's "photos", first photo first. Each needs a short description
-// ("alt") for people using screen readers, for example:
-//   photos: [
-//     { src: "images/spot-1-falls.jpg", alt: "Water falling into a pool" },
-//     { src: "images/spot-1-trail.jpg", alt: "Trail through the rice fields" }
-//   ],
-// Keep photos under about 300 KB each (1600 px wide is plenty): they are
-// saved on visitors' phones for offline use. With no photos, the spot
-// shows a placeholder box.
-//
-// Map location: give each spot its "location", the latitude and longitude
-// of the spot itself (the trailhead for falls and hills), for example:
-//   location: { lat: 11.6427, lng: 122.3087 },
-// In Google Maps, press and hold the exact spot; the two numbers show at
-// the top. Take them from the Tourism Office or from a visit, never a
-// guess: they send visitors there. With a location, "How to get there"
-// offers turn-by-turn directions in Google Maps from where the visitor
-// is, and the distance from their phone's GPS. Without one, only the
-// written directions show.
-//
-// Events: write dates as YYYY-MM-DD, for example "2027-01-16". A festival
-// over several days also gets an "endDate". Times are optional, written
-// as 24-hour Philippine time ("08:00", "17:30"). An event without a date
-// shows "Date to be announced" and is left off the calendar.
-//
-// History entries: each needs a short "id" (letters, numbers and dashes;
-// it becomes the entry's web address) and at least one source. Write a
-// person's name as "Surname, Given names" so citations come out right;
-// an organisation is written as it is. "accessed" is the date you last
-// checked an online source (YYYY-MM-DD).
+// The placeholders below are the fallback: they show only when a data
+// file is missing or broken and no earlier copy is saved on the phone.
+// Contacts, office hours and "last updated" are still set here.
+// Do not publish unverified information.
 //
 // Logo: the Municipality's official seal is icons/malinao-logo.webp. If
 // the file is missing, an "M" monogram shows in its place.
@@ -47,29 +21,29 @@ const siteData = {
       description: "Description 1 - replace with real description.",
       photos: [],
       howToGetThere: "How to get there 1 - replace with real directions.",
-      location: null    // { lat: ..., lng: ... } - see Map location above
+      coordinates: null
     },
     {
       name: "Attraction 2 - replace with real name",
       description: "Description 2 - replace with real description.",
       photos: [],
       howToGetThere: "How to get there 2 - replace with real directions.",
-      location: null    // { lat: ..., lng: ... } - see Map location above
+      coordinates: null
     },
     {
       name: "Attraction 3 - replace with real name",
       description: "Description 3 - replace with real description.",
       photos: [],
       howToGetThere: "How to get there 3 - replace with real directions.",
-      location: null    // { lat: ..., lng: ... } - see Map location above
+      coordinates: null
     }
   ],
   events: [
     {
-      date: "",          // YYYY-MM-DD - replace with real date
-      endDate: "",       // optional, for events over several days
-      startTime: "",     // optional, "HH:MM"
-      endTime: "",       // optional, "HH:MM"
+      date: "",
+      endDate: "",
+      startTime: "",
+      endTime: "",
       name: "Event 1 - replace with real name",
       venue: "Venue 1 - replace with real venue"
     },
@@ -91,7 +65,7 @@ const siteData = {
       title: "History entry 1 - replace with real title",
       summary: "Summary 1 - replace with a one or two sentence summary.",
       body: ["Entry text 1 - replace with the full entry, one paragraph per item."],
-      photo: null,       // optional: { src: "images/...", alt: "...", credit: "..." }
+      photo: null,
       sources: [
         {
           author: "Surname, Given names - replace",
@@ -156,6 +130,97 @@ const siteData = {
   },
   lastUpdated: "Last updated date - replace with real date"
 };
+
+// ---- Loading the data files. Each file is a list; items that lack what
+// the page needs are skipped with a warning in the console, so one bad
+// entry does not hide the rest. A missing, unreadable or wholly invalid
+// file leaves that section on its placeholders.
+
+const DATA_FILES = [
+  { key: "attractions", url: "data/spots.json", check: validSpot },
+  { key: "events", url: "data/events.json", check: validEvent },
+  { key: "research", url: "data/history.json", check: validHistoryEntry }
+];
+
+// Long enough for a slow phone connection; the service worker usually
+// answers at once.
+const DATA_TIMEOUT_MS = 6000;
+
+const isText = (value) => typeof value === "string" && value.trim() !== "";
+const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+
+const textOf = (value) => (typeof value === "string" ? value.trim() : "");
+
+// The spot fields that are plain text. Anything else in their place
+// (a number, a list) is treated as empty.
+const SPOT_TEXT_FIELDS = [
+  "description", "howToGetThere", "barangay", "category", "entranceFee",
+  "openingHours", "bestTimeToVisit", "difficulty", "accessibility"
+];
+
+function validSpot(item) {
+  if (!isObject(item) || !isText(item.name)) return null;
+  const spot = { ...item };
+  SPOT_TEXT_FIELDS.forEach((key) => { spot[key] = textOf(item[key]); });
+  const contact = isObject(item.contact) ? item.contact : {};
+  spot.contact = { name: textOf(contact.name), phone: textOf(contact.phone), email: textOf(contact.email) };
+  spot.sources = Array.isArray(item.sources)
+    ? item.sources.filter((source) => isObject(source) && isText(source.title))
+    : [];
+  spot.photos = Array.isArray(item.photos) ? item.photos.filter((photo) => isObject(photo) && isText(photo.src)) : [];
+  return spot;
+}
+
+function validEvent(item) {
+  if (!isObject(item) || !isText(item.name)) return null;
+  return { ...item, venue: typeof item.venue === "string" ? item.venue : "" };
+}
+
+function validHistoryEntry(item) {
+  if (!isObject(item) || !isText(item.title) || typeof item.id !== "string" || !/^[A-Za-z0-9-]+$/.test(item.id)) {
+    return null;
+  }
+  return {
+    ...item,
+    summary: typeof item.summary === "string" ? item.summary : "",
+    body: Array.isArray(item.body) ? item.body.filter((paragraph) => typeof paragraph === "string") : [],
+    sources: Array.isArray(item.sources) ? item.sources.filter(isObject) : []
+  };
+}
+
+async function loadDataFile({ key, url, check }) {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), DATA_TIMEOUT_MS);
+  try {
+    const response = await fetch(url, { signal: controller.signal, cache: "no-cache" });
+    if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+    const list = await response.json();
+    if (!Array.isArray(list)) throw new Error("the file must be a list in square brackets");
+
+    const items = [];
+    const seen = new Set();
+    list.forEach((raw, index) => {
+      const item = check(raw);
+      if (!item) {
+        console.warn(`${url}: item ${index + 1} is missing a required field and was skipped.`);
+      } else if (key === "research" && seen.has(item.id)) {
+        console.warn(`${url}: item ${index + 1} repeats the id "${item.id}" and was skipped.`);
+      } else {
+        if (key === "research") seen.add(item.id);
+        items.push(item);
+      }
+    });
+    if (list.length && !items.length) throw new Error("no usable items");
+    siteData[key] = items;
+  } catch (error) {
+    console.warn(`${url} could not be used (${error.message}); showing the placeholders.`, error);
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+// All three files load side by side; each falls back on its own.
+const loadSiteData = () => Promise.all(DATA_FILES.map(loadDataFile));
 
 // =====================================================================
 // HELPERS
@@ -383,7 +448,8 @@ function buildDirections(item, open) {
 // A spot's map location, or null when it has none or the numbers are not
 // a real latitude and longitude.
 function spotLocation(item) {
-  const place = item.location;
+  // "location" is the field's earlier name and still works.
+  const place = item.coordinates || item.location;
   if (!place) return null;
   const lat = Number(place.lat);
   const lng = Number(place.lng);
@@ -516,7 +582,8 @@ function renderAttractions(query = "") {
   const needle = fold(term);
   const matches = siteData.attractions
     .map((item, index) => ({ item, index }))
-    .filter(({ item }) => !needle || fold(`${item.name} ${item.description}`).includes(needle));
+    .filter(({ item }) => !needle ||
+      fold(`${item.name} ${item.description} ${item.barangay || ""} ${item.category || ""}`).includes(needle));
 
   list.replaceChildren(...matches.map(({ item, index }) => buildSpot(item, index)));
 
@@ -1063,6 +1130,119 @@ function backLink(href, text) {
   return back;
 }
 
+// The facts listed on a spot's page, in this order. A fact with nothing
+// in it is left off.
+const SPOT_FACTS = [
+  { key: "barangay", label: "Barangay" },
+  { key: "category", label: "Category" },
+  { key: "coordinates", label: "Coordinates", value: coordinatesText },
+  { key: "entranceFee", label: "Entrance fee" },
+  { key: "openingHours", label: "Opening hours" },
+  { key: "bestTimeToVisit", label: "Best time to visit" },
+  { key: "difficulty", label: "How hard to reach" },
+  { key: "accessibility", label: "Accessibility" },
+  { key: "contact", label: "Contact", value: contactNode }
+];
+
+function coordinatesText(item) {
+  const place = spotLocation(item);
+  if (!place) return null;
+  const part = (value, positive, negative) => `${Math.abs(value)}° ${value >= 0 ? positive : negative}`;
+  return `${part(place.lat, "N", "S")}, ${part(place.lng, "E", "W")}`;
+}
+
+// Name, phone and email, each on its own line; the phone and email can be
+// tapped.
+function contactNode(item) {
+  const contact = isObject(item.contact) ? item.contact : {};
+  const name = textOf(contact.name);
+  const phone = textOf(contact.phone);
+  const email = textOf(contact.email);
+  if (!name && !phone && !email) return null;
+
+  const lines = el("span", "spot-contact");
+  if (name) lines.appendChild(el("span", "", name));
+  if (phone) {
+    lines.appendChild(PHONE_PATTERN.test(phone)
+      ? link(`tel:${phone.replace(/[^\d+]/g, "")}`, "", phone)
+      : el("span", "", phone));
+  }
+  if (email) {
+    lines.appendChild(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? link(`mailto:${email}`, "", email) : el("span", "", email));
+  }
+  return lines;
+}
+
+// A titled part of a spot's page.
+function detailSection(id, title, content) {
+  const section = el("section", "detail-section");
+  section.setAttribute("aria-labelledby", id);
+  const heading = el("h2", "detail-section-title", title);
+  heading.id = id;
+  section.append(heading, content);
+  return section;
+}
+
+function buildSpotFacts(item) {
+  const list = el("dl", "spot-facts");
+  SPOT_FACTS.forEach(({ key, label, value }) => {
+    const content = value ? value(item) : textOf(item[key]);
+    if (!content) return;
+    const row = el("div", "spot-fact");
+    row.appendChild(el("dt", "", label));
+    const answer = el("dd");
+    answer.append(content);
+    row.appendChild(answer);
+    list.appendChild(row);
+  });
+  return list.children.length ? detailSection("spot-facts-title", "Details", list) : null;
+}
+
+// Where the spot's details come from, each with the date it was checked.
+function buildSpotSources(item) {
+  const sources = (Array.isArray(item.sources) ? item.sources : [])
+    .filter((source) => isObject(source) && isText(source.title));
+  if (!sources.length) return null;
+
+  const list = el("ol", "source-list");
+  sources.forEach((source) => {
+    const entry = el("li", "source");
+    const title = el("p", "source-text");
+    const url = textOf(source.url);
+    if (/^https?:\/\//.test(url)) {
+      const open = link(url, "", source.title.trim());
+      open.target = "_blank";
+      open.rel = "noopener noreferrer";
+      open.appendChild(el("span", "visually-hidden", " (opens in a new tab)"));
+      title.appendChild(open);
+    } else {
+      title.textContent = source.title.trim();
+    }
+    entry.appendChild(title);
+    const checked = textOf(source.checked);
+    if (parseIso(checked)) {
+      entry.appendChild(el("p", "source-checked", `Checked ${formatDay(checked, { day: "numeric", month: "long", year: "numeric" })}`));
+    }
+    list.appendChild(entry);
+  });
+  return detailSection("spot-sources-title", "Sources", list);
+}
+
+// Credits follow the photos' order on the page.
+function buildPhotoCredits(item) {
+  const photos = spotPhotos(item);
+  const credited = photos
+    .map((photo, index) => ({ credit: textOf(photo.credit), number: index + 1 }))
+    .filter(({ credit }) => credit);
+  if (!credited.length) return null;
+
+  const list = el("ul", "photo-credits");
+  credited.forEach(({ credit, number }) => {
+    list.appendChild(el("li", "", photos.length > 1 ? `Photo ${number}: ${credit}` : credit));
+  });
+  return detailSection("spot-credits-title", photos.length > 1 ? "Photo credits" : "Photo credit", list);
+}
+
 function buildSpotPage(item, index) {
   const nodes = [backLink("#attractions", "All tourist spots")];
   const title = el("h1", "detail-title", item.name);
@@ -1075,6 +1255,9 @@ function buildSpotPage(item, index) {
   text.appendChild(el("p", "detail-lede", item.description));
   text.appendChild(buildDirections(item, true));
   nodes.push(text);
+  [buildSpotFacts(item), buildSpotSources(item), buildPhotoCredits(item)]
+    .filter(Boolean)
+    .forEach((section) => nodes.push(section));
 
   const others = siteData.attractions.length;
   if (others > 1) {
@@ -1288,7 +1471,7 @@ function searchIndex() {
   return [
     ...siteData.attractions.map((item, index) => ({
       group: "spots", title: item.name, detail: item.description, href: spotHref(index),
-      text: `${item.name} ${item.description} ${item.howToGetThere}`
+      text: `${item.name} ${item.description} ${item.howToGetThere} ${item.barangay || ""} ${item.category || ""}`
     })),
     ...allEvents().map((item) => ({
       group: "events", title: item.name, detail: `${eventDateText(item)}. ${item.venue}`,
@@ -1941,44 +2124,57 @@ function maybeShowSplash() {
 // START
 // =====================================================================
 
-maybeShowSplash();
-renderAttractions();
-setupCalendar();
-renderEvents();
-renderResearch();
-renderPracticalInfo();
-renderGlance();
-renderLastUpdated();
-setupLogos();
-setupSpotSearch();
-setupSiteSearch();
-setupEventLinks();
-sectionNav = setupSectionNav();
-setupArrivalPulse();
-setupDirections();
-setupShimmer();
-setupCiteDialog();
-setupRouter();
-setupOfflineBanner();
-
-// Register the service worker for offline use (requires HTTPS or localhost),
-// then ask it to save every spot and history photo so they work offline
-// too. Skipped when the visitor has turned on data saver.
+// Register the service worker for offline use (requires HTTPS or localhost).
+// It does not wait for the content: a first visit with a missing data file
+// should still work offline next time.
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("sw.js").catch((error) => {
       console.error("Service worker registration failed:", error);
     });
-
-    const saveData = navigator.connection && navigator.connection.saveData;
-    if (saveData) return;
-    const urls = [
-      ...siteData.attractions.flatMap(spotPhotos).map((photo) => photo.src),
-      ...researchEntries().map((entry) => entry.photo && entry.photo.src).filter(Boolean)
-    ].map((src) => new URL(src, window.location.href).href);
-
-    navigator.serviceWorker.ready.then((registration) => {
-      if (registration.active) registration.active.postMessage({ type: "cache-photos", urls });
-    });
   });
 }
+
+// Ask the service worker to save every spot and history photo so they
+// work offline too. Skipped when the visitor has turned on data saver.
+function cachePhotos() {
+  if (!("serviceWorker" in navigator)) return;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (saveData) return;
+  const urls = [
+    ...siteData.attractions.flatMap(spotPhotos).map((photo) => photo.src),
+    ...researchEntries().map((entry) => entry.photo && entry.photo.src).filter(Boolean)
+  ].map((src) => new URL(src, window.location.href).href);
+
+  navigator.serviceWorker.ready.then((registration) => {
+    if (registration.active) registration.active.postMessage({ type: "cache-photos", urls });
+  });
+}
+
+async function start() {
+  maybeShowSplash();
+  // The splash covers the wait on a first visit; afterwards the service
+  // worker answers from the phone straight away.
+  await loadSiteData();
+  renderAttractions();
+  setupCalendar();
+  renderEvents();
+  renderResearch();
+  renderPracticalInfo();
+  renderGlance();
+  renderLastUpdated();
+  setupLogos();
+  setupSpotSearch();
+  setupSiteSearch();
+  setupEventLinks();
+  sectionNav = setupSectionNav();
+  setupArrivalPulse();
+  setupDirections();
+  setupShimmer();
+  setupCiteDialog();
+  setupRouter();
+  setupOfflineBanner();
+  cachePhotos();
+}
+
+start();

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "entry-1",
+    "year": "Year 1 - replace",
+    "title": "History entry 1 - replace with real title",
+    "summary": "Summary 1 - replace with a one or two sentence summary.",
+    "body": ["Entry text 1 - replace with the full entry, one paragraph per item."],
+    "photo": null,
+    "sources": [
+      {
+        "author": "Surname, Given names - replace",
+        "year": "Year - replace",
+        "title": "Source title - replace",
+        "publisher": "Publisher or archive - replace",
+        "url": "",
+        "accessed": ""
+      }
+    ]
+  },
+  {
+    "id": "entry-2",
+    "year": "Year 2 - replace",
+    "title": "History entry 2 - replace with real title",
+    "summary": "Summary 2 - replace with a one or two sentence summary.",
+    "body": ["Entry text 2 - replace with the full entry, one paragraph per item."],
+    "photo": null,
+    "sources": [
+      {
+        "author": "Surname, Given names - replace",
+        "year": "Year - replace",
+        "title": "Source title - replace",
+        "publisher": "Publisher or archive - replace",
+        "url": "",
+        "accessed": ""
+      }
+    ]
+  },
+  {
+    "id": "entry-3",
+    "year": "Year 3 - replace",
+    "title": "History entry 3 - replace with real title",
+    "summary": "Summary 3 - replace with a one or two sentence summary.",
+    "body": ["Entry text 3 - replace with the full entry, one paragraph per item."],
+    "photo": null,
+    "sources": [
+      {
+        "author": "Surname, Given names - replace",
+        "year": "Year - replace",
+        "title": "Source title - replace",
+        "publisher": "Publisher or archive - replace",
+        "url": "",
+        "accessed": ""
+      }
+    ]
+  }
+]

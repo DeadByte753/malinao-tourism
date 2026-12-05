@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Attraction 1 - replace with real name",
+    "barangay": "",
+    "category": "",
+    "description": "Description 1 - replace with real description.",
+    "coordinates": null,
+    "entranceFee": "",
+    "openingHours": "",
+    "bestTimeToVisit": "",
+    "difficulty": "",
+    "accessibility": "",
+    "contact": {
+      "name": "",
+      "phone": "",
+      "email": ""
+    },
+    "howToGetThere": "How to get there 1 - replace with real directions.",
+    "sources": [],
+    "photos": []
+  },
+  {
+    "name": "Attraction 2 - replace with real name",
+    "barangay": "",
+    "category": "",
+    "description": "Description 2 - replace with real description.",
+    "coordinates": null,
+    "entranceFee": "",
+    "openingHours": "",
+    "bestTimeToVisit": "",
+    "difficulty": "",
+    "accessibility": "",
+    "contact": {
+      "name": "",
+      "phone": "",
+      "email": ""
+    },
+    "howToGetThere": "How to get there 2 - replace with real directions.",
+    "sources": [],
+    "photos": []
+  },
+  {
+    "name": "Attraction 3 - replace with real name",
+    "barangay": "",
+    "category": "",
+    "description": "Description 3 - replace with real description.",
+    "coordinates": null,
+    "entranceFee": "",
+    "openingHours": "",
+    "bestTimeToVisit": "",
+    "difficulty": "",
+    "accessibility": "",
+    "contact": {
+      "name": "",
+      "phone": "",
+      "email": ""
+    },
+    "howToGetThere": "How to get there 3 - replace with real directions.",
+    "sources": [],
+    "photos": []
+  }
+]
