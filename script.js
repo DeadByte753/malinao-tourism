@@ -5,9 +5,16 @@
 // All content lives here. Replace each placeholder with real, verified
 // details from the Municipality. Do not publish unverified information.
 //
-// Photos: put image files in an images/ folder and set "photo" to the
-// path, e.g. "images/attraction-1.jpg". Leave it as "" to show the
-// placeholder box.
+// Photos: put image files in the images/ folder and list them in each
+// spot's "photos", first photo first. Each needs a short description
+// ("alt") for people using screen readers, for example:
+//   photos: [
+//     { src: "images/spot-1-falls.jpg", alt: "Water falling into a pool" },
+//     { src: "images/spot-1-trail.jpg", alt: "Trail through the rice fields" }
+//   ],
+// Keep photos under about 300 KB each (1600 px wide is plenty): they are
+// saved on visitors' phones for offline use. With no photos, the spot
+// shows a placeholder box.
 //
 // Logo: save the official logo as icons/malinao-logo.png. It replaces
 // the "M" monogram in the header and footer automatically.
@@ -17,22 +24,19 @@ const siteData = {
     {
       name: "Attraction 1 - replace with real name",
       description: "Description 1 - replace with real description.",
-      photo: "",
-      photoAlt: "Photo 1 - replace with real photo description",
+      photos: [],
       howToGetThere: "How to get there 1 - replace with real directions."
     },
     {
       name: "Attraction 2 - replace with real name",
       description: "Description 2 - replace with real description.",
-      photo: "",
-      photoAlt: "Photo 2 - replace with real photo description",
+      photos: [],
       howToGetThere: "How to get there 2 - replace with real directions."
     },
     {
       name: "Attraction 3 - replace with real name",
       description: "Description 3 - replace with real description.",
-      photo: "",
-      photoAlt: "Photo 3 - replace with real photo description",
+      photos: [],
       howToGetThere: "How to get there 3 - replace with real directions."
     }
   ],
@@ -112,25 +116,108 @@ function photoPlaceholder() {
   return box;
 }
 
-// Each spot is a stop on the river: name first, then photo, description
+// A spot's photos, in order. Entries with no "src" are skipped, and the
+// older single "photo" field still works.
+function spotPhotos(item) {
+  const list = Array.isArray(item.photos) ? item.photos : [];
+  const photos = list
+    .map((photo) => (typeof photo === "string" ? { src: photo } : photo))
+    .filter((photo) => photo && photo.src);
+  if (!photos.length && item.photo) photos.push({ src: item.photo, alt: item.photoAlt });
+  return photos;
+}
+
+const prefersReducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Phones: swipe sideways through the photos, with dots to jump between
+// them. Wider screens: CSS lays the same list out as a grid.
+function buildGallery(item) {
+  const photos = spotPhotos(item);
+  const figure = el("figure", "spot-gallery");
+
+  if (!photos.length) {
+    figure.classList.add("is-empty");
+    figure.appendChild(photoPlaceholder());
+    return figure;
+  }
+
+  const track = el("ul", "gallery-track");
+  track.setAttribute("aria-label", `Photos of ${item.name}`);
+
+  photos.forEach((photo, index) => {
+    const slide = el("li", "gallery-slide");
+    const img = el("img");
+    img.src = photo.src;
+    img.alt = photo.alt || `${item.name}, photo ${index + 1}`;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.addEventListener("error", () => img.replaceWith(photoPlaceholder()), { once: true });
+    slide.appendChild(img);
+    track.appendChild(slide);
+  });
+  figure.appendChild(track);
+
+  if (photos.length > 1) {
+    figure.classList.add("has-many");
+    track.tabIndex = 0;
+
+    const dots = el("div", "gallery-dots");
+    const buttons = photos.map((_, index) => {
+      const dot = el("button", "gallery-dot");
+      dot.type = "button";
+      dot.setAttribute("aria-label", `Show photo ${index + 1} of ${photos.length}`);
+      dot.addEventListener("click", () => {
+        track.scrollTo({
+          left: track.children[index].offsetLeft,
+          behavior: prefersReducedMotion() ? "auto" : "smooth"
+        });
+      });
+      dots.appendChild(dot);
+      return dot;
+    });
+    figure.appendChild(dots);
+
+    // Mark the dot for the photo that is showing.
+    let ticking = false;
+    const markCurrent = () => {
+      ticking = false;
+      const slides = Array.from(track.children);
+      let current = 0;
+      slides.forEach((slide, index) => {
+        if (Math.abs(slide.offsetLeft - track.scrollLeft) <
+            Math.abs(slides[current].offsetLeft - track.scrollLeft)) {
+          current = index;
+        }
+      });
+      const scrolls = track.scrollWidth > track.clientWidth + 2;
+      if (scrolls && track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) {
+        current = slides.length - 1;
+      }
+      buttons.forEach((dot, index) => dot.setAttribute("aria-current", String(index === current)));
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(markCurrent);
+      }
+    };
+    track.addEventListener("scroll", onScroll, { passive: true });
+    // The gallery is not on the page yet: mark the first photo now and
+    // re-check once it has been laid out.
+    buttons.forEach((dot, index) => dot.setAttribute("aria-current", String(index === 0)));
+    onScroll();
+  }
+
+  return figure;
+}
+
+// Each spot is a stop on the river: name first, then photos, description
 // and directions.
 function buildSpot(item) {
   const spot = el("article", "spot stop");
   spot.appendChild(el("h3", "spot-name", item.name));
-
-  const figure = el("figure", "spot-photo");
-  if (item.photo) {
-    const img = el("img");
-    img.src = item.photo;
-    img.alt = item.photoAlt || item.name;
-    img.loading = "lazy";
-    img.decoding = "async";
-    img.addEventListener("error", () => img.replaceWith(photoPlaceholder()), { once: true });
-    figure.appendChild(img);
-  } else {
-    figure.appendChild(photoPlaceholder());
-  }
-  spot.appendChild(figure);
+  spot.appendChild(buildGallery(item));
 
   spot.appendChild(el("p", "spot-desc", item.description));
 
@@ -495,11 +582,23 @@ setupLogos();
 setupSearch();
 setupSectionNav();
 
-// Register the service worker for offline use (requires HTTPS or localhost).
+// Register the service worker for offline use (requires HTTPS or localhost),
+// then ask it to save every spot photo so the gallery works offline too.
+// Skipped when the visitor has turned on data saver.
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("sw.js").catch((error) => {
       console.error("Service worker registration failed:", error);
+    });
+
+    const saveData = navigator.connection && navigator.connection.saveData;
+    const urls = siteData.attractions
+      .flatMap(spotPhotos)
+      .map((photo) => new URL(photo.src, window.location.href).href);
+    if (saveData) return;
+
+    navigator.serviceWorker.ready.then((registration) => {
+      if (registration.active) registration.active.postMessage({ type: "cache-photos", urls });
     });
   });
 }

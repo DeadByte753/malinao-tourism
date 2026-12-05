@@ -2,13 +2,17 @@
 // Bump CACHE_NAME whenever you change a cached file so visitors get the new version.
 // When style.css or script.js change, also bump their ?v= here and in index.html,
 // so an older service worker cannot answer with its stale copy.
-const CACHE_NAME = "malinao-tourism-v3";
+const CACHE_NAME = "malinao-tourism-v4";
+
+// Spot photos live in their own cache so version bumps don't throw them
+// away. The page sends the current photo list; anything not on it is removed.
+const PHOTO_CACHE = "malinao-photos";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./style.css?v=3",
-  "./script.js?v=3",
+  "./style.css?v=4",
+  "./script.js?v=4",
   "./manifest.json",
   "./fonts/atkinson-hyperlegible-next-latin.woff2",
   "./icons/icon-192.png",
@@ -32,18 +36,46 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME && key !== PHOTO_CACHE).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
 
-function saveToCache(request, response) {
+function saveToCache(request, response, cacheName = CACHE_NAME) {
   if (response && response.ok) {
     const copy = response.clone();
-    caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+    caches.open(cacheName).then((cache) => cache.put(request, copy));
   }
   return response;
 }
+
+function isPhoto(url) {
+  return url.pathname.includes("/images/");
+}
+
+// The page lists every spot photo after it loads: save the new ones,
+// drop the ones no longer listed.
+self.addEventListener("message", (event) => {
+  const data = event.data || {};
+  if (data.type !== "cache-photos" || !Array.isArray(data.urls)) return;
+
+  const urls = data.urls
+    .map((url) => new URL(url, self.location.href))
+    .filter((url) => url.origin === self.location.origin && isPhoto(url))
+    .map((url) => url.href);
+  const wanted = new Set(urls);
+
+  event.waitUntil(
+    caches.open(PHOTO_CACHE).then(async (cache) => {
+      const saved = await cache.keys();
+      await Promise.all(saved.filter((request) => !wanted.has(request.url)).map((request) => cache.delete(request)));
+      const savedUrls = new Set(saved.map((request) => request.url));
+      await Promise.all(
+        urls.filter((url) => !savedUrls.has(url)).map((url) => cache.add(url).catch(() => undefined))
+      );
+    })
+  );
+});
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
@@ -60,11 +92,13 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Everything else: answer from the cache, refresh it in the background.
+  // Everything else, photos included: answer from the cache, refresh it in
+  // the background.
+  const cacheName = isPhoto(new URL(request.url)) ? PHOTO_CACHE : CACHE_NAME;
   event.respondWith(
     caches.match(request).then((cached) => {
       const network = fetch(request)
-        .then((response) => saveToCache(request, response))
+        .then((response) => saveToCache(request, response, cacheName))
         .catch(() => cached);
       return cached || network;
     })

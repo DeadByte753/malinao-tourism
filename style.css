@@ -583,6 +583,7 @@ a {
 .spot {
   --stop-top: 0.4rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   animation: settle 0.35s var(--ease-out) both;
 }
@@ -594,18 +595,92 @@ a {
   line-height: 1.3;
 }
 
-.spot-photo {
+/* Photo gallery. Phones: a sideways swipe, with the next photo peeking
+   in from the right so it is clear there is more. */
+.spot-gallery {
+  min-width: 0;
   margin: 0;
+}
+
+.spot-gallery.is-empty {
   overflow: hidden;
   aspect-ratio: 16 / 10;
   border-radius: 14px;
   background: var(--tone-soft);
 }
 
-.spot-photo img {
+.gallery-track {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-track:focus-visible {
+  outline-offset: 4px;
+}
+
+.gallery-slide {
+  flex: 0 0 100%;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  background: var(--tone-soft);
+  scroll-snap-align: start;
+}
+
+.has-many .gallery-slide {
+  flex-basis: 88%;
+}
+
+.gallery-slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Dots: rings like the river's stops; the photo showing is filled. */
+.gallery-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.25rem;
+}
+
+.gallery-dot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.gallery-dot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--current);
+  border-radius: 50%;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.gallery-dot[aria-current="true"]::before {
+  background: var(--tone);
+  border-color: var(--tone);
+  transform: scale(1.2);
 }
 
 .photo-placeholder {
@@ -1075,7 +1150,7 @@ a.contact-number {
   }
 
   .spot {
-    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
     grid-template-rows: auto auto 1fr;
     grid-template-areas:
       "photo name"
@@ -1092,9 +1167,35 @@ a.contact-number {
     border-top: 0;
   }
 
-  .spot-photo {
+  /* Wider screens: every photo at once. The first runs full width,
+     the rest sit in pairs; an unpaired last photo runs full width. */
+  .spot-gallery {
     grid-area: photo;
+  }
+
+  .spot-gallery.is-empty {
     aspect-ratio: 4 / 3;
+  }
+
+  .gallery-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .gallery-slide {
+    aspect-ratio: 4 / 3;
+  }
+
+  .gallery-slide:first-child,
+  .gallery-slide:nth-child(even):last-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .gallery-dots {
+    display: none;
   }
 
   .spot-name {
