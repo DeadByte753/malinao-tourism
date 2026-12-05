@@ -80,7 +80,12 @@ const PHONE_PATTERN = /^\+?[\d\s()-]{7,}$/;
 
 const ICONS = {
   chevron: '<path d="m9 6 6 6-6 6"/>',
-  photo: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 4 3.5 2.5-2 4.5 3.5"/>'
+  route:
+    '<circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/>' +
+    '<path class="route-path" d="M6.8 16.6C9 14 9.5 12 12 12s3-2 5.2-4.6"/>',
+  photo:
+    '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/>' +
+    '<path d="m4 17 5-4.5 4 3.5 2.5-2 4.5 3.5"/>'
 };
 
 function el(tag, className, text) {
@@ -90,11 +95,12 @@ function el(tag, className, text) {
   return node;
 }
 
-function icon(name) {
+function icon(name, className) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");
+  if (className) svg.setAttribute("class", className);
   svg.innerHTML = ICONS[name];
   return svg;
 }
@@ -106,8 +112,11 @@ function photoPlaceholder() {
   return box;
 }
 
+// Each spot is a stop on the river: name first, then photo, description
+// and directions.
 function buildSpot(item) {
-  const spot = el("article", "spot");
+  const spot = el("article", "spot stop");
+  spot.appendChild(el("h3", "spot-name", item.name));
 
   const figure = el("figure", "spot-photo");
   if (item.photo) {
@@ -123,19 +132,17 @@ function buildSpot(item) {
   }
   spot.appendChild(figure);
 
-  const body = el("div", "spot-body");
-  body.appendChild(el("h3", "spot-name", item.name));
-  body.appendChild(el("p", "spot-desc", item.description));
+  spot.appendChild(el("p", "spot-desc", item.description));
 
   const directions = el("details", "directions");
   const summary = el("summary");
-  summary.appendChild(icon("chevron"));
+  summary.appendChild(icon("route", "route-icon"));
   summary.appendChild(el("span", "", "How to get there"));
+  summary.appendChild(icon("chevron", "chevron-icon"));
   directions.appendChild(summary);
   directions.appendChild(el("p", "directions-body", item.howToGetThere));
-  body.appendChild(directions);
+  spot.appendChild(directions);
 
-  spot.appendChild(body);
   return spot;
 }
 
@@ -170,25 +177,22 @@ function renderEvents() {
 
   list.replaceChildren(
     ...siteData.events.map((item) => {
-      const row = el("li", "event");
+      const row = el("li", "event stop");
       row.appendChild(el("p", "event-date", item.date));
-
-      const details = el("div", "event-details");
-      details.appendChild(el("h3", "event-name", item.name));
+      row.appendChild(el("h3", "event-name", item.name));
 
       const venue = el("p", "event-venue");
       venue.appendChild(el("span", "field-label", "Venue: "));
       venue.appendChild(document.createTextNode(item.venue));
-      details.appendChild(venue);
+      row.appendChild(venue);
 
-      row.appendChild(details);
       return row;
     })
   );
 }
 
 function infoBlock(title, extraClass) {
-  const block = el("div", extraClass ? `info-block ${extraClass}` : "info-block");
+  const block = el("div", extraClass ? `info-block stop ${extraClass}` : "info-block stop");
   block.appendChild(el("h3", "", title));
   return block;
 }
@@ -225,22 +229,17 @@ function renderPracticalInfo() {
   container.replaceChildren(address, hours, contacts);
 }
 
-function renderCounts() {
-  const counts = {
-    attractions: siteData.attractions.length,
-    events: siteData.events.length
-  };
-  const nouns = {
-    attractions: ["spot", "spots"],
-    events: ["event", "events"]
+// Hero "at a glance": the first listed event and the town hall's hours.
+function renderGlance() {
+  const setText = (id, text) => {
+    const node = document.getElementById(id);
+    if (node) node.textContent = text;
   };
 
-  document.querySelectorAll("[data-count]").forEach((node) => {
-    const key = node.dataset.count;
-    const n = counts[key];
-    if (n === undefined) return;
-    node.textContent = `${n} ${n === 1 ? nouns[key][0] : nouns[key][1]} listed`;
-  });
+  const next = siteData.events[0];
+  setText("glance-event", next ? next.name : "No events listed yet");
+  setText("glance-event-date", next ? next.date : "");
+  setText("glance-hours", siteData.practicalInfo.officeHours);
 }
 
 function renderLastUpdated() {
@@ -273,31 +272,65 @@ function setupSearch() {
   input.addEventListener("input", () => renderAttractions(input.value));
 }
 
-// Highlight the nav item for the section currently in view.
-function setupActiveNav() {
-  const links = Array.from(document.querySelectorAll(".site-nav a[href^='#']"));
-  const sections = links
-    .map((link) => document.getElementById(link.getAttribute("href").slice(1)))
-    .filter(Boolean);
-  if (!sections.length) return;
+// Where each rail stop sits along the river path, as a share (0-1) of its
+// length. The path's y only ever increases, so a binary search on y works.
+function measureStops(path, links) {
+  try {
+    const total = path.getTotalLength();
+    const viewHeight = path.ownerSVGElement.viewBox.baseVal.height;
+
+    return links.map((link) => {
+      const at = parseFloat(link.parentElement.style.getPropertyValue("--at")) / 100;
+      const targetY = at * viewHeight;
+      let lo = 0;
+      let hi = total;
+      for (let i = 0; i < 24; i += 1) {
+        const mid = (lo + hi) / 2;
+        if (path.getPointAtLength(mid).y < targetY) lo = mid;
+        else hi = mid;
+      }
+      return lo / total;
+    });
+  } catch (error) {
+    return null;
+  }
+}
+
+// Marks the section in view in the tab bar and the rail, and on wide
+// screens draws the rail's river as far as the reader has come.
+function setupSectionNav() {
+  const nav = document.querySelector(".site-nav");
+  if (!nav) return;
+
+  const pairs = Array.from(nav.querySelectorAll("a[href^='#']"))
+    .map((link) => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+    .filter((pair) => pair.section);
+  if (!pairs.length) return;
+
+  const rail = nav.querySelector(".rail-river");
+  const water = nav.querySelector(".rail-water");
+  const current = nav.querySelector(".rail-current");
+  let stopShares = null;
 
   let ticking = false;
 
   const update = () => {
     ticking = false;
-    const line = window.innerHeight * 0.35;
-    let current = sections[0];
+    const scrollY = window.scrollY;
+    const viewH = window.innerHeight;
+    const docH = document.documentElement.scrollHeight;
+    const line = scrollY + viewH * 0.35;
+    const atBottom = viewH + scrollY >= docH - 4;
+    const tops = pairs.map(({ section }) => section.getBoundingClientRect().top + scrollY);
 
-    sections.forEach((section) => {
-      if (section.getBoundingClientRect().top <= line) current = section;
+    let index = 0;
+    tops.forEach((top, i) => {
+      if (top <= line) index = i;
     });
+    if (atBottom) index = pairs.length - 1;
 
-    const atBottom =
-      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-    if (atBottom) current = sections[sections.length - 1];
-
-    links.forEach((link) => {
-      const active = link.getAttribute("href") === `#${current.id}`;
+    pairs.forEach(({ link }, i) => {
+      const active = i === index;
       link.classList.toggle("is-active", active);
       if (active) {
         link.setAttribute("aria-current", "location");
@@ -305,6 +338,23 @@ function setupActiveNav() {
         link.removeAttribute("aria-current");
       }
     });
+
+    // The rail only shows on wide screens.
+    if (!rail || !current || rail.getBoundingClientRect().height === 0) return;
+    if (!stopShares) stopShares = measureStops(water, pairs.map((pair) => pair.link));
+    if (!stopShares) return;
+
+    let share = 1;
+    if (!atBottom) {
+      const lastLine = docH - viewH + viewH * 0.35;
+      const from = stopShares[index];
+      const to = index + 1 < stopShares.length ? stopShares[index + 1] : 1;
+      const start = tops[index];
+      const end = index + 1 < tops.length ? tops[index + 1] : lastLine;
+      const progress = Math.min(1, Math.max(0, (line - start) / Math.max(1, end - start)));
+      share = from + (to - from) * progress;
+    }
+    current.style.strokeDashoffset = String(1 - share);
   };
 
   const onScroll = () => {
@@ -316,21 +366,134 @@ function setupActiveNav() {
 
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
+  // Late-loading fonts and photos move the sections.
+  window.addEventListener("load", onScroll);
   update();
+}
+
+// =====================================================================
+// SPLASH (installed app only): the woven nigo, Malinao's winnowing basket
+// =====================================================================
+
+const NIGO = {
+  size: 240,
+  radius: 104,
+  strand: 12,
+  bamboo: "#e2cc97",
+  bambooDeep: "#d2b47a",
+  shadow: "#7a6337",
+  rim: "#c9ae73",
+  // A few dyed strands in the section colours.
+  dyedRows: { 7: "#1e6b52", 12: "#a84a22" },
+  dyedCols: { 6: "#3b5b8c", 13: "#6a4c93" }
+};
+
+function nigoSvg() {
+  const ns = "http://www.w3.org/2000/svg";
+  const { size, radius, strand, shadow } = NIGO;
+  const centre = size / 2;
+  const cells = size / strand;
+  const gap = 0.8;
+
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
+  svg.setAttribute("class", "splash-nigo");
+  svg.setAttribute("aria-hidden", "true");
+
+  const make = (tag, attrs) => {
+    const node = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+    return node;
+  };
+
+  const defs = make("defs", {});
+  const clip = make("clipPath", { id: "nigo-clip" });
+  clip.appendChild(make("circle", { cx: centre, cy: centre, r: radius }));
+  defs.appendChild(clip);
+  svg.appendChild(defs);
+
+  svg.appendChild(make("circle", { cx: centre, cy: centre, r: radius, fill: shadow }));
+
+  const woven = make("g", { "clip-path": "url(#nigo-clip)" });
+  const horizontal = make("g", { class: "weave-h" });
+  const vertical = make("g", { class: "weave-v" });
+
+  // 2/2 twill: each strand passes over two, then under two.
+  for (let row = 0; row < cells; row += 1) {
+    for (let col = 0; col < cells; col += 1) {
+      const x = col * strand;
+      const y = row * strand;
+      const horizontalOver = (((col - row) % 4) + 4) % 4 < 2;
+      if (horizontalOver) {
+        horizontal.appendChild(make("rect", {
+          x, y: y + gap, width: strand, height: strand - 2 * gap,
+          fill: NIGO.dyedRows[row] || NIGO.bamboo
+        }));
+      } else {
+        vertical.appendChild(make("rect", {
+          x: x + gap, y, width: strand - 2 * gap, height: strand,
+          fill: NIGO.dyedCols[col] || NIGO.bambooDeep
+        }));
+      }
+    }
+  }
+
+  woven.appendChild(horizontal);
+  woven.appendChild(vertical);
+  svg.appendChild(woven);
+
+  svg.appendChild(make("circle", {
+    cx: centre, cy: centre, r: radius + 3, fill: "none", stroke: shadow, "stroke-width": 9
+  }));
+  svg.appendChild(make("circle", {
+    cx: centre, cy: centre, r: radius - 2, fill: "none", stroke: NIGO.rim, "stroke-width": 2
+  }));
+
+  return svg;
+}
+
+function showSplash() {
+  const splash = el("div", "splash");
+  splash.setAttribute("aria-hidden", "true");
+  splash.appendChild(nigoSvg());
+  splash.appendChild(el("p", "splash-title", "Malinao"));
+  splash.appendChild(el("p", "splash-sub", "Aklan"));
+  document.body.appendChild(splash);
+
+  window.setTimeout(() => {
+    splash.classList.add("is-leaving");
+    window.setTimeout(() => splash.remove(), 400);
+  }, 1100);
+}
+
+function maybeShowSplash() {
+  const installed =
+    window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!installed || reducedMotion) return;
+
+  try {
+    if (window.sessionStorage.getItem("splash-shown")) return;
+    window.sessionStorage.setItem("splash-shown", "1");
+  } catch (error) {
+    // Storage blocked: show the splash anyway.
+  }
+  showSplash();
 }
 
 // =====================================================================
 // START
 // =====================================================================
 
+maybeShowSplash();
 renderAttractions();
 renderEvents();
 renderPracticalInfo();
-renderCounts();
+renderGlance();
 renderLastUpdated();
 setupLogos();
 setupSearch();
-setupActiveNav();
+setupSectionNav();
 
 // Register the service worker for offline use (requires HTTPS or localhost).
 if ("serviceWorker" in navigator) {

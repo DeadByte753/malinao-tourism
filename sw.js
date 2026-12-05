@@ -1,13 +1,16 @@
 // Service worker: keeps the site working offline.
 // Bump CACHE_NAME whenever you change a cached file so visitors get the new version.
-const CACHE_NAME = "malinao-tourism-v2";
+// When style.css or script.js change, also bump their ?v= here and in index.html,
+// so an older service worker cannot answer with its stale copy.
+const CACHE_NAME = "malinao-tourism-v3";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./style.css",
-  "./script.js",
+  "./style.css?v=3",
+  "./script.js?v=3",
   "./manifest.json",
+  "./fonts/atkinson-hyperlegible-next-latin.woff2",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];
