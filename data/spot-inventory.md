@@ -54,9 +54,55 @@ These appear on the pages above but are not presented as attractions. They are l
 | New Malinao Public Market, 2nd floor | Not given | Exhibit venue | MANGGAD IT MALINAO post: the exhibit ran there until 30 Sept 2026. | [MANGGAD post](https://malinao-aklan.gov.ph/manggad-it-malinao-2026/) | No | Unverified |
 | Malinao Multipurpose Activity Center | Not given | Events venue | EFF 2026 and Mayor's Cup posts. | [EFF post](https://malinao-aklan.gov.ph/malinao-showcases-local-pride-through-eff-2026-film-screenings/) | No | Unverified |
 
-## Not spots: events in the flyers
+## The flyers, page by page
 
-The Tourism flyers also give pages to events, not places. They belong in the events list, not the spot list: Siki-siki (p. 7), Hakwathon (p. 8), Bieirahan (p. 9), Parada it mga Paroe (p. 10), Kahayag it Banwa (p. 11), Daigon sa Malinao (p. 12), Malinao Sto. Niño Festival (p. 13), Pascua sa Malinao (p. 17), Malinao Fiesta (p. 18), Pasungan sa Malinao (p. 19) and Banda sa Pascua (p. 20). Each one is listed as Poblacion.
+What each page prints, read from the flyers on the Tourism page (https://malinao-aklan.gov.ph/tourism/). Both are image-only PDFs, so everything here is **image only** and **Unverified**. The details are paraphrased and shortened; the flyer itself is the source. Spellings follow the flyer.
+
+Every Tourism flyers page carries the same "Explore Malinao" banner and the same Malinao Turismo contact block: Poblacion, Malinao, Aklan; (036) 272-4329; Facebook: Malinao Turismo; malinao-aklan.gov.ph.
+
+### Experience Malinao Flyer
+
+Link: https://malinao-aklan.gov.ph/wp-content/uploads/2025/09/Experience-Malinao-Flyer.pdf
+
+| Page | Heading | Place given | What it says | Spot? |
+|---|---|---|---|---|
+| 1 | Best Quality Products | Not given | Products made from the bamboo plentiful in the area; vines are made into baskets and novelties. | No (crafts) |
+| 1 | Abaca Slippers | San Ramon | Slipper making started in Barangay San Ramon and is now done in other barangays; made of pure abaca. | No (crafts) |
+| 1 | Experience Malinao (photo collage) | Not given | Unlabelled photos: the town hall, the church, Pascua decorations, a stone marker engraved "MALINAO", a rocky river, Ati-Atihan dancers. One photo is labelled "Kipot". Contact block: Social "Lgu Malinao Aklan", Address "Poblacion, Malinao, Aklan", Website "malinao-aklan.gov.ph", Contact "(036) 272-4329". | Kipot only (spot 1) |
+| 2 | Tourism sites: Taeangban Hills | Brgy. Dangcalan | Stands 300 m ASL; a miraculous site and resting place of Our Lady of Lourdes; legend says the Lady appeared in a man's dream asking for a home after the war, until he found the hilltop. | Yes (spot 2) |
+| 2 | Mampahon Falls | Not given | Heading and one photo only. | Yes (spot 3) |
+| 2 | Malinao Sto. Niño Festival | Not given | Honours the child Jesus; begun under Rev. Fr. Juan Legaspi, parish priest, who vowed devotion after his release by bandits who seized him in Ibajay. | No (event) |
+| 2 | Malinao Municipal and Religious Fiesta | Not given | Photos of Siki-siki, Hakwathon and Bieirahan. | No (event) |
+| 2 | Malinao Events: Pascua sa Malinao | Not given | Christmas begins with "tugna", the first of nine dawn Masses; the novena ends with "pagkatawo" (Misa Pastoril); describes the pastoras, canteras, bitoon, cometa, granada and belen, and the image of the child Jesus brought to each family. | No (event) |
+
+### Tourism Travel Flyers
+
+Link: https://malinao-aklan.gov.ph/wp-content/uploads/2025/09/Tourism-Flyers.pdf
+
+| Page | Heading | Place given | What it says | Spot? |
+|---|---|---|---|---|
+| 1 | Kipot Falls | Kinalangay Viejo | In Kinalangay Viejo, one of Malinao's 23 barangays; for visitors who like adventure and natural springs; about an hour's walk to reach; no entrance fee; bring your own food; ask residents for help or a tour guide; respect and care for nature. | Yes (spot 1) |
+| 2 | Taeangban Hills | Dangcalan | Same text as the Experience flyer, page 2. Photos: the grotto rock with a "Lourdes" sign, the hilltop view, a bamboo viewing deck. | Yes (spot 2) |
+| 3 | Fatima Hills | Rosario | The Monastery of Our Lady of Fatima is in Rosario; a cemented and gravel road leads uphill from the village; the Penitent Sisters' church overlooks the Malinao valley; a quiet hilltop community for prayer and meditation. Photos: chapel, white cross, altar. | Yes (spot 5) |
+| 4 | Mampahon Falls | Tigpalas | Clear, cool water all year; about 20 km southwest of Kalibo; a major source of the Malinao River; two basins, 8 ft and 6 ft deep, both good for swimming. | Yes (spot 3) |
+| 5 | Ramboys Resort | Rosario | Name and photos only: pools, water slides, buildings. | Yes (spot 10) |
+| 6 | Tio Doroy's Field | Malinao, Malinao | Name and photos only: garden and parking, a decorated banquet hall, lanterns at night. | Yes (spot 11) |
+| 7 | Siki-siki | Poblacion | A traditional town-fiesta game: a race around town on bamboo stilts, founded and managed by the Caravans Club. | No (event) |
+| 8 | Hakwathon | Poblacion | A race around town carrying a 50 kg sack of palay (unmilled rice) on the shoulders, founded and managed by the Bankers Club. | No (event) |
+| 9 | Bieirahan | Poblacion | A traditional tug-of-war between two teams. | No (event) |
+| 10 | Parada it mga Paroe | Poblacion | Lantern ("paroe") contest during Pascua sa Malinao; the lanterns stand for light over darkness and show local creativity. | No (event) |
+| 11 | Kahayag it Banwa | Poblacion | Pascua sa Malinao opens every 15 December with the lighting of the giant Christmas tree and the plaza. | No (event; names the plaza, spot 8) |
+| 12 | Daigon sa Malinao | Poblacion | Name and photos of choirs only. | No (event) |
+| 13 | Malinao Sto. Niño Festival | Poblacion | Same story as the Experience flyer, page 2. | No (event) |
+| 14 | St. Joseph the Worker Parish Church | Poblacion | A newly restored century-old parish church, one of the oldest in the province, built in 1889 of stone; the Christmas Eve Mass is a major celebration. | Yes (spot 6) |
+| 15 | Secret Falls | San Roque | Name and photos only: a waterfall into a green pool, people climbing the rocks. | Yes (spot 4) |
+| 16 | Candido Iban | Lilo-an | Born 3 October 1863, died 23 March 1897; Katipunan leader in Panay, one of the Nineteen Martyrs of Aklan; with Francisco del Castillo he won a lottery in Australia and gave the winnings to the Katipunan, funding its printing press; organised "El Levantamiento de los 82 de Liloan" in his home town of Lilo-an in 1897; captured and shot in Kalibo. Photos: a statue with a "KKK" flag, his historical marker, a portrait. | Yes, as the marker (spot 7) |
+| 17 | Pascua sa Malinao | Poblacion | Name and photos only: lanterns at the town hall, the decorated church, the Christmas tree. | No (event) |
+| 18 | Malinao Fiesta | Poblacion | Name and photos only: tug-of-war, stilt race, Hakwathon. | No (event) |
+| 19 | Pasungan sa Malinao | Poblacion | Name and photos of nativity scenes only. | No (event) |
+| 20 | Banda sa Pascua | Poblacion | Name and photos of school bands and majorettes only. | No (event) |
+
+Every spot printed on the flyers is already in the Tourist spots table above. The flyers name no other places.
 
 ## Gaps and leads
 
