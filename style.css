@@ -811,13 +811,50 @@ a {
 }
 
 .directions-body {
+  position: relative;
   margin: 0.85rem 0 0 1.05rem;
   padding: 0.1rem 0 0.1rem 1rem;
-  border-left: 2px dashed var(--current);
+}
+
+/* The dashed route line. Opening the panel draws it from top to bottom;
+   the text fades in just behind it. */
+.directions-body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--current) 0 6px, transparent 6px 11px);
+}
+
+.directions[open] .directions-body::before {
+  animation: route-draw 0.55s var(--ease-out) 0.05s both;
 }
 
 .directions[open] .directions-body {
-  animation: settle 0.3s var(--ease-out) both;
+  animation: route-text 0.4s ease 0.2s both;
+}
+
+@keyframes route-draw {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes route-text {
+  from {
+    color: transparent;
+  }
+}
+
+/* Closing: script.js shrinks the panel; the line and text fade with it. */
+.directions.is-closing .directions-body {
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
 
 /* Events */

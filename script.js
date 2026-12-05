@@ -458,6 +458,51 @@ function setupSectionNav() {
   update();
 }
 
+// "How to get there" opens and closes smoothly instead of jumping. The
+// panel's height is animated here; the CSS draws the route line. With
+// reduced motion on, the panel just opens and closes.
+function setupDirections() {
+  const running = new WeakMap();
+
+  document.addEventListener("click", (event) => {
+    const summary = event.target.closest(".directions summary");
+    if (!summary || prefersReducedMotion()) return;
+    const panel = summary.parentElement;
+    event.preventDefault();
+
+    const previous = running.get(panel);
+    const startHeight = panel.getBoundingClientRect().height;
+    if (previous) previous.cancel();
+
+    const closing = panel.open && !panel.classList.contains("is-closing");
+    let endHeight;
+    if (closing) {
+      panel.classList.add("is-closing");
+      endHeight = summary.getBoundingClientRect().height;
+    } else {
+      panel.classList.remove("is-closing");
+      panel.open = true;
+      endHeight = panel.getBoundingClientRect().height;
+    }
+
+    panel.style.overflow = "hidden";
+    const animation = panel.animate(
+      { height: [`${startHeight}px`, `${endHeight}px`] },
+      { duration: closing ? 260 : 380, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+    );
+    running.set(panel, animation);
+
+    animation.onfinish = () => {
+      running.delete(panel);
+      panel.style.overflow = "";
+      if (closing) {
+        panel.open = false;
+        panel.classList.remove("is-closing");
+      }
+    };
+  });
+}
+
 // Phones: pulse a section's dot once, the first time its heading scrolls
 // into view. Nothing happens with reduced motion on or on wider screens,
 // where the dots live in the rail instead.
@@ -601,6 +646,7 @@ setupLogos();
 setupSearch();
 setupSectionNav();
 setupArrivalPulse();
+setupDirections();
 
 // Register the service worker for offline use (requires HTTPS or localhost),
 // then ask it to save every spot photo so the gallery works offline too.
