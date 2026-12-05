@@ -2,6 +2,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const zlib = require("zlib");
 
 const root = path.resolve(__dirname, "..");
 const port = Number(process.env.PORT) || 8080;
@@ -33,8 +34,15 @@ http
         res.writeHead(404);
         return res.end("Not found");
       }
-      res.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream" });
-      res.end(data);
+      const type = types[path.extname(file)] || "application/octet-stream";
+      // Compress text the way a real host does, so local audits match production.
+      const gzip = /^(text|application\/json)/.test(type) && /\bgzip\b/.test(req.headers["accept-encoding"] || "");
+      res.writeHead(200, {
+        "Content-Type": type,
+        "Cache-Control": "no-cache",
+        ...(gzip ? { "Content-Encoding": "gzip", Vary: "Accept-Encoding" } : {})
+      });
+      res.end(gzip ? zlib.gzipSync(data) : data);
     });
   })
   .listen(port, () => console.log(`Serving ${root} at http://localhost:${port}`));

@@ -1570,7 +1570,8 @@ function setupSectionNav() {
   });
   // Late-loading fonts and photos move the sections.
   window.addEventListener("load", onScroll);
-  update();
+  // First measurement on the next frame, so start-up never forces a layout.
+  onScroll();
 
   return { refresh: update };
 }
