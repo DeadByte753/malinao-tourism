@@ -27,8 +27,8 @@
 // an organisation is written as it is. "accessed" is the date you last
 // checked an online source (YYYY-MM-DD).
 //
-// Logo: save the official logo as icons/malinao-logo.png. It replaces
-// the "M" monogram in the header and footer automatically.
+// Logo: the Municipality's official seal is icons/malinao-logo.webp. If
+// the file is missing, an "M" monogram shows in its place.
 // =====================================================================
 const siteData = {
   attractions: [

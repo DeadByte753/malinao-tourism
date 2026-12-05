@@ -5,28 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Tourist spots, events, local history and practical information for the Municipality of Malinao, Aklan.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#14323b" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b1d22" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffff00" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#e8e000" media="(prefers-color-scheme: dark)">
   <title>Municipality of Malinao, Aklan</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=8">
-  <script src="script.js?v=8" defer></script>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="script.js?v=9" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- The GOVPH bar and yellow masthead follow the official site, malinao-aklan.gov.ph. -->
+  <div class="govph-bar">
+    <a href="https://www.gov.ph" target="_blank" rel="noopener noreferrer">GOVPH</a>
+  </div>
+
   <header class="site-header">
     <a class="brand" href="#home">
       <span class="brand-mark">
-        <!-- Official logo: save it as icons/malinao-logo.png and it appears here automatically. -->
-        <img class="brand-logo" src="icons/malinao-logo.png" alt="Municipality of Malinao seal" width="40" height="40">
+        <!-- The Municipality's official seal, from malinao-aklan.gov.ph. -->
+        <img class="brand-logo" src="icons/malinao-logo.webp" alt="Official seal of the Municipality of Malinao" width="64" height="64">
         <span class="brand-monogram" aria-hidden="true">M</span>
       </span>
-      <span class="brand-name">Municipality of Malinao, Aklan</span>
+      <span class="brand-text">
+        <span class="brand-kicker">Republic of the Philippines</span>
+        <span class="brand-name">Municipality of Malinao</span>
+        <span class="brand-sub">The Magnificent Town of Malinao</span>
+        <span class="brand-site">Tourism guide</span>
+      </span>
     </a>
+    <span class="site-label">Tourism guide</span>
   </header>
 
   <div class="page">
@@ -175,16 +185,28 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <span class="brand-mark brand-mark-small">
-          <img class="brand-logo" src="icons/malinao-logo.png" alt="" width="32" height="32">
+        <span class="brand-mark">
+          <img class="brand-logo" src="icons/malinao-logo.webp" alt="" width="64" height="64">
           <span class="brand-monogram" aria-hidden="true">M</span>
         </span>
-        <span>Municipality of Malinao, Aklan</span>
+        <span>Municipality of Malinao, Aklan <br>Tourism guide</span>
       </div>
-      <p class="footer-links">
-        Official website:
-        <a href="https://malinao-aklan.gov.ph" target="_blank" rel="noopener noreferrer">malinao-aklan.gov.ph</a>
-      </p>
+      <nav class="footer-col" aria-labelledby="footer-malinao">
+        <h2 id="footer-malinao">Municipality of Malinao</h2>
+        <ul>
+          <li><a href="https://malinao-aklan.gov.ph/" target="_blank" rel="noopener noreferrer">Official website</a></li>
+          <li><a href="https://malinao-aklan.gov.ph/tourism/" target="_blank" rel="noopener noreferrer">Tourism on the official website</a></li>
+          <li><a href="https://malinao-aklan.gov.ph/contact-us/" target="_blank" rel="noopener noreferrer">Contact the Municipality</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="footer-govph">
+        <h2 id="footer-govph">Republic of the Philippines</h2>
+        <ul>
+          <li><a href="https://www.gov.ph" target="_blank" rel="noopener noreferrer">GOV.PH</a></li>
+          <li><a href="https://www.officialgazette.gov.ph" target="_blank" rel="noopener noreferrer">Official Gazette</a></li>
+          <li><a href="https://data.gov.ph" target="_blank" rel="noopener noreferrer">Open Data Portal</a></li>
+        </ul>
+      </nav>
       <p id="last-updated" class="footer-updated"></p>
     </div>
   </footer>

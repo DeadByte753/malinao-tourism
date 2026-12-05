@@ -3,7 +3,7 @@
   "short_name": "Malinao",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#14323b",
+  "theme_color": "#ffff00",
   "background_color": "#14323b",
   "icons": [
     {

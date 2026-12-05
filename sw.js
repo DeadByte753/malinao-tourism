@@ -2,7 +2,7 @@
 // Bump CACHE_NAME whenever you change a cached file so visitors get the new version.
 // When style.css or script.js change, also bump their ?v= here and in index.html,
 // so an older service worker cannot answer with its stale copy.
-const CACHE_NAME = "malinao-tourism-v8";
+const CACHE_NAME = "malinao-tourism-v9";
 
 // Spot photos live in their own cache so version bumps don't throw them
 // away. The page sends the current photo list; anything not on it is removed.
@@ -11,16 +11,15 @@ const PHOTO_CACHE = "malinao-photos";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./style.css?v=8",
-  "./script.js?v=8",
+  "./style.css?v=9",
+  "./script.js?v=9",
   "./manifest.json",
-  "./fonts/atkinson-hyperlegible-next-latin.woff2",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];
 
 // Cached if present; a missing file here does not stop installation.
-const OPTIONAL_ASSETS = ["./icons/malinao-logo.png"];
+const OPTIONAL_ASSETS = ["./icons/malinao-logo.webp"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
